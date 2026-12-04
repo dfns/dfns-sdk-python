@@ -9,14 +9,14 @@ class ListAddressWatchesResponse(TypedDict, total=False):
     """listAddressWatches response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListAddressWatchesQuery(TypedDict, total=False):
     """listAddressWatches query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateAddressWatchRequest(TypedDict, total=False):
@@ -86,7 +86,7 @@ class CreateAddressWatchRequest(TypedDict, total=False):
     ]
     address: str
     name: NotRequired[str]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class CreateAddressWatchResponse(TypedDict, total=False):
@@ -157,10 +157,10 @@ class CreateAddressWatchResponse(TypedDict, total=False):
     ]
     address: str
     name: NotRequired[str]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     status: Literal["Active", "Archived"]
-    date_created: str
-    date_deleted: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
 
 
 class GetAddressWatchResponse(TypedDict, total=False):
@@ -231,10 +231,10 @@ class GetAddressWatchResponse(TypedDict, total=False):
     ]
     address: str
     name: NotRequired[str]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     status: Literal["Active", "Archived"]
-    date_created: str
-    date_deleted: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
 
 
 class DeleteAddressWatchResponse(TypedDict, total=False):
@@ -305,16 +305,16 @@ class DeleteAddressWatchResponse(TypedDict, total=False):
     ]
     address: str
     name: NotRequired[str]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     status: Literal["Active", "Archived"]
-    date_created: str
-    date_deleted: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
 
 
 class GetAddressWatchAssetsResponse(TypedDict, total=False):
     """getAddressWatchAssets response."""
 
-    address_watch_id: str
+    addressWatchId: str
     network: Literal[
         "ArbitrumOne",
         "ArbitrumSepolia",
@@ -378,21 +378,21 @@ class GetAddressWatchAssetsResponse(TypedDict, total=False):
         "XLayerSepolia",
     ]
     assets: list[dict[str, Any]]
-    net_worth: NotRequired[dict[str, Any]]
+    netWorth: NotRequired[dict[str, Any]]
 
 
 class GetAddressWatchAssetsQuery(TypedDict, total=False):
     """getAddressWatchAssets query parameters."""
 
-    net_worth: NotRequired[Literal["true"]]
+    netWorth: NotRequired[Literal["true"]]
 
 
 class GetAddressWatchBlockchainEventsResponse(TypedDict, total=False):
     """getAddressWatchBlockchainEvents response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
-    address_watch_id: str
+    nextPageToken: NotRequired[str]
+    addressWatchId: str
     network: Literal[
         "ArbitrumOne",
         "ArbitrumSepolia",
@@ -461,18 +461,18 @@ class GetAddressWatchBlockchainEventsQuery(TypedDict, total=False):
     """getAddressWatchBlockchainEvents query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     name: NotRequired[str]
     contract: NotRequired[str]
-    tx_hash: NotRequired[str]
+    txHash: NotRequired[str]
 
 
 class GetAddressWatchHistoryResponse(TypedDict, total=False):
     """getAddressWatchHistory response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
-    address_watch_id: str
+    nextPageToken: NotRequired[str]
+    addressWatchId: str
     network: Literal[
         "ArbitrumOne",
         "ArbitrumSepolia",
@@ -541,7 +541,7 @@ class GetAddressWatchHistoryQuery(TypedDict, total=False):
     """getAddressWatchHistory query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     direction: NotRequired[Literal["In", "Out"]]
     kind: NotRequired[
         Literal[

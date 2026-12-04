@@ -89,12 +89,12 @@ class GetCantonValidatorResponse(TypedDict, total=False):
     """getCantonValidator response."""
 
     id: str
-    org_id: str
+    orgId: str
     network: Literal["Canton", "CantonDevnet", "CantonTestnet"]
     name: NotRequired[str]
     kind: Literal["Shared", "Custom"]
-    date_created: str
-    party_hint: str
+    dateCreated: str
+    partyHint: str
 
 
 class UpdateCantonValidatorRequest(TypedDict, total=False):
@@ -109,56 +109,56 @@ class UpdateCantonValidatorResponse(TypedDict, total=False):
     """updateCantonValidator response."""
 
     id: str
-    org_id: str
+    orgId: str
     network: Literal["Canton", "CantonDevnet", "CantonTestnet"]
     name: NotRequired[str]
     kind: Literal["Shared", "Custom"]
-    date_created: str
-    party_hint: str
+    dateCreated: str
+    partyHint: str
 
 
 class DeleteCantonValidatorResponse(TypedDict, total=False):
     """deleteCantonValidator response."""
 
     id: str
-    org_id: str
+    orgId: str
     network: Literal["Canton", "CantonDevnet", "CantonTestnet"]
     name: NotRequired[str]
     kind: Literal["Shared", "Custom"]
-    date_created: str
-    party_hint: str
+    dateCreated: str
+    partyHint: str
 
 
 class ListCantonValidatorsResponse(TypedDict, total=False):
     """listCantonValidators response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListCantonValidatorsQuery(TypedDict, total=False):
     """listCantonValidators query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateCantonValidatorResponse(TypedDict, total=False):
     """createCantonValidator response."""
 
     id: str
-    org_id: str
+    orgId: str
     network: Literal["Canton", "CantonDevnet", "CantonTestnet"]
     name: NotRequired[str]
     kind: Literal["Shared", "Custom"]
-    date_created: str
-    party_hint: str
+    dateCreated: str
+    partyHint: str
 
 
 class ReindexTransactionRequest(TypedDict, total=False):
     """reindexTransaction request body."""
 
-    tx_hash: str
+    txHash: str
 
 
 class ReindexTransactionResponse(TypedDict, total=False):

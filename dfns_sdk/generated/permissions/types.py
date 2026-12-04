@@ -8,7 +8,7 @@ from typing_extensions import NotRequired
 class ArchivePermissionRequest(TypedDict, total=False):
     """archivePermission request body."""
 
-    is_archived: bool
+    isArchived: bool
 
 
 class ArchivePermissionResponse(TypedDict, total=False):
@@ -18,10 +18,10 @@ class ArchivePermissionResponse(TypedDict, total=False):
     name: str
     operations: list[str]
     status: Literal["Active"]
-    is_immutable: bool
-    is_archived: bool
-    date_created: str
-    date_updated: str
+    isImmutable: bool
+    isArchived: bool
+    dateCreated: str
+    dateUpdated: str
 
 
 class GetPermissionResponse(TypedDict, total=False):
@@ -31,11 +31,11 @@ class GetPermissionResponse(TypedDict, total=False):
     name: str
     operations: list[str]
     status: Literal["Active"]
-    is_immutable: bool
-    is_archived: bool
-    date_created: str
-    date_updated: str
-    pending_change_request: NotRequired[dict[str, Any]]
+    isImmutable: bool
+    isArchived: bool
+    dateCreated: str
+    dateUpdated: str
+    pendingChangeRequest: NotRequired[dict[str, Any]]
 
 
 class UpdatePermissionRequest(TypedDict, total=False):
@@ -243,10 +243,10 @@ class UpdatePermissionResponse(TypedDict, total=False):
     name: str
     operations: list[str]
     status: Literal["Active"]
-    is_immutable: bool
-    is_archived: bool
-    date_created: str
-    date_updated: str
+    isImmutable: bool
+    isArchived: bool
+    dateCreated: str
+    dateUpdated: str
 
 
 class DeletePermissionResponse(TypedDict, total=False):
@@ -259,45 +259,45 @@ class ListAssignmentsResponse(TypedDict, total=False):
     """listAssignments response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListAssignmentsQuery(TypedDict, total=False):
     """listAssignments query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class AssignPermissionRequest(TypedDict, total=False):
     """assignPermission request body."""
 
-    identity_id: str
+    identityId: str
 
 
 class AssignPermissionResponse(TypedDict, total=False):
     """assignPermission response."""
 
     id: str
-    permission_id: str
-    identity_id: str
-    is_immutable: bool
-    date_created: str
-    date_updated: str
+    permissionId: str
+    identityId: str
+    isImmutable: bool
+    dateCreated: str
+    dateUpdated: str
 
 
 class ListPermissionsResponse(TypedDict, total=False):
     """listPermissions response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListPermissionsQuery(TypedDict, total=False):
     """listPermissions query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreatePermissionRequest(TypedDict, total=False):
@@ -503,10 +503,10 @@ class CreatePermissionResponse(TypedDict, total=False):
     name: str
     operations: list[str]
     status: Literal["Active"]
-    is_immutable: bool
-    is_archived: bool
-    date_created: str
-    date_updated: str
+    isImmutable: bool
+    isArchived: bool
+    dateCreated: str
+    dateUpdated: str
 
 
 class RevokePermissionRequest(TypedDict, total=False):

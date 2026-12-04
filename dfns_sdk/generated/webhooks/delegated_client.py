@@ -217,57 +217,6 @@ class DelegatedWebhooksClient:
         )
         return cast(T.DeleteWebhookResponse, response)
 
-    def ping_webhook_init(self, webhook_id: str) -> UserActionChallengeResponse:
-        """
-        Initialize Ping Webhook.
-
-        Creates a user action challenge for external signing.
-
-        Args:
-            webhook_id: Path parameter.
-
-        Returns:
-            UserActionChallengeResponse: The challenge to sign externally.
-        """  # noqa: E501
-        path = "/webhooks/{webhookId}/ping"
-        path = path.replace("{webhookId}", str(webhook_id))
-        payload = ""
-
-        return BaseAuthApi.create_user_action_challenge(
-            self._http,
-            user_action_http_method="POST",
-            user_action_http_path=path,
-            user_action_payload=payload,
-        )
-
-    def ping_webhook_complete(
-        self, webhook_id: str, signed_challenge: SignUserActionChallengeRequest
-    ) -> T.PingWebhookResponse:
-        """
-        Complete Ping Webhook.
-
-        Submits the signed challenge and makes the API request.
-
-        Args:
-            webhook_id: Path parameter.
-            signed_challenge: The signed challenge from external signing.
-
-        Returns:
-            T.PingWebhookResponse: The API response.
-        """  # noqa: E501
-        user_action_result = BaseAuthApi.sign_user_action_challenge(self._http, signed_challenge)
-        user_action_token = user_action_result["userAction"]
-
-        response = self._http.request_with_user_action(
-            method="POST",
-            path="/webhooks/{webhookId}/ping",
-            path_params={"webhookId": webhook_id},
-            query_params=None,
-            body=None,
-            user_action=user_action_token,
-        )
-        return cast(T.PingWebhookResponse, response)
-
     def get_webhook_event(self, webhook_id: str, webhook_event_id: str) -> T.GetWebhookEventResponse:
         """
                 Get Webhook Event.
@@ -324,3 +273,54 @@ class DelegatedWebhooksClient:
             requires_signature=False,
         )
         return cast(T.ListWebhookEventsResponse, response)
+
+    def ping_webhook_init(self, webhook_id: str) -> UserActionChallengeResponse:
+        """
+        Initialize Ping Webhook.
+
+        Creates a user action challenge for external signing.
+
+        Args:
+            webhook_id: Path parameter.
+
+        Returns:
+            UserActionChallengeResponse: The challenge to sign externally.
+        """  # noqa: E501
+        path = "/webhooks/{webhookId}/ping"
+        path = path.replace("{webhookId}", str(webhook_id))
+        payload = ""
+
+        return BaseAuthApi.create_user_action_challenge(
+            self._http,
+            user_action_http_method="POST",
+            user_action_http_path=path,
+            user_action_payload=payload,
+        )
+
+    def ping_webhook_complete(
+        self, webhook_id: str, signed_challenge: SignUserActionChallengeRequest
+    ) -> T.PingWebhookResponse:
+        """
+        Complete Ping Webhook.
+
+        Submits the signed challenge and makes the API request.
+
+        Args:
+            webhook_id: Path parameter.
+            signed_challenge: The signed challenge from external signing.
+
+        Returns:
+            T.PingWebhookResponse: The API response.
+        """  # noqa: E501
+        user_action_result = BaseAuthApi.sign_user_action_challenge(self._http, signed_challenge)
+        user_action_token = user_action_result["userAction"]
+
+        response = self._http.request_with_user_action(
+            method="POST",
+            path="/webhooks/{webhookId}/ping",
+            path_params={"webhookId": webhook_id},
+            query_params=None,
+            body=None,
+            user_action=user_action_token,
+        )
+        return cast(T.PingWebhookResponse, response)

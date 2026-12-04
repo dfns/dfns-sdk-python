@@ -98,6 +98,40 @@ class WalletsClient:
         )
         return cast(T.ActivateWalletResponse, response)
 
+    def batch_get_wallet_assets(self, body: T.BatchGetWalletAssetsRequest) -> T.BatchGetWalletAssetsResponse:
+        """
+                Batch Get Wallet Assets.
+
+                Returns the stored balances of your organization's wallets: the wallets you name in `walletIds`, up to 1,000 a call, or without `walletIds` every active wallet, page by page.
+
+        **Items.** An item carries the wallet's `walletId`, `network` and `assets`, in the order of `walletIds`, or oldest wallet first without it. Wallets that belong to a vault are included. An id is left out when no wallet of your organization has it, when the wallet is archived, or when the wallet was created in the last few seconds, so match items by `walletId`, never by position.
+
+        **Assets.** By default a wallet returns its native asset and its verified tokens with a nonzero balance; `assets: 'native'` returns the native asset only, and `assets: 'all'` the native asset and every token with a nonzero balance, verified or not. Unverified tokens include imitations of real ones, such as a USDC on another contract, so tell tokens apart by `network` and `tid`, never by symbol; the balance of a confidential token can be its encrypted value rather than a number. `tokens` returns only the listed tokens instead, verified or not, zero balances included. Each asset carries its `tid` and the `blockNumber` of the last change Dfns recorded to its balance.
+
+        **How current.** On networks Dfns indexes, Dfns records every balance change as it processes the chain, so a balance is current up to the delay of that processing, even when its `blockNumber` is old: it is the block of the last change, not of the last check. On networks Dfns does not index, the stored native balance changes only when [Get Wallet Assets](https://docs.dfns.co/api-reference/wallets/get-wallet-assets) reads the wallet, which refreshes it from the chain.
+
+        **Pages.** A page returns at most 25,000 assets, and without `walletIds` at most 1,000 wallets, and never splits a wallet. When more wallets remain, the response carries a `nextPageToken`: send it as `paginationToken`, with the rest of the request unchanged, to get the next wallets. A `tokens` read of named wallets fits one page. A single wallet holding more than 25,000 assets fails with a 422; read its tokens with `tokens`.
+
+        **Totals.** `includeTotals` adds `totals`, the assets of the page summed per network and token, in base units.
+
+        Requires the `Wallets:Read` permission. Not available to end users of delegated wallets, because it reads wallets across the organization.
+
+                Args:
+                    body: Request body.
+
+                Returns:
+                    T.BatchGetWalletAssetsResponse: The API response.
+        """  # noqa: E501
+        response = self._http.request(
+            method="POST",
+            path="/wallets/assets/batch-get",
+            path_params={},
+            query_params=None,
+            body=body,
+            requires_signature=False,
+        )
+        return cast(T.BatchGetWalletAssetsResponse, response)
+
     def list_bulk_wallet_jobs(self, query: T.ListBulkWalletJobsQuery | None = None) -> T.ListBulkWalletJobsResponse:
         """
         List Bulk Wallet Jobs.
@@ -768,6 +802,8 @@ class WalletsClient:
         **Order.** By default, results are ranked by relevance when `q` is set, by the filtered token's balance (largest first) with an asset filter, and newest first otherwise. `sort` orders by `name` or `dateCreated` instead. With an asset filter, the only accepted sort is `assetBalance`.
 
         **Pages.** A page holds up to `limit` wallets (50 by default, at most 500). For the next page, send the same body again with `paginationToken` set to the `nextPageToken` of the previous response, and keep the rest of the body unchanged: a token only continues the order it was issued for. See [Pagination](https://docs.dfns.co/api-reference/pagination).
+
+        **Balances.** With `includeAssets`, each wallet carries the balances Dfns last recorded for it, each with the `blockNumber` of the last change Dfns recorded to it. Search never reads balances live from the chain: on networks Dfns does not index, [Get Wallet Assets](https://docs.dfns.co/api-reference/wallets/get-wallet-assets) refreshes the native balance. To read the balances of many wallets, by id or across the organization, use `POST /wallets/assets/batch-get`.
 
         **Incomplete results.** A very broad search on a large organization can reach an internal cap. The response then carries `partial: 'capped'`: the results are a subset of the matches and paging ends early. Narrow the search with a longer term or another filter to get a complete answer.
 

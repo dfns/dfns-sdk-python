@@ -124,53 +124,6 @@ class AuthClient:
         )
         return cast(T.GetAuditLogResponse, response)
 
-    @deprecated("This endpoint is deprecated.")
-    def list_applications(self) -> T.ListApplicationsResponse:
-        """
-              List Applications.
-
-              <Warning>
-        Applications are deprecated and will be removed in a future release. See details [here](https://docs.dfns.co/deprecation/applications-deprecation).
-        </Warning>
-
-              Returns:
-                  T.ListApplicationsResponse: The API response.
-        """  # noqa: E501
-        response = self._http.request(
-            method="GET",
-            path="/auth/apps",
-            path_params={},
-            query_params=None,
-            body=None,
-            requires_signature=False,
-        )
-        return cast(T.ListApplicationsResponse, response)
-
-    @deprecated("This endpoint is deprecated.")
-    def get_application(self, app_id: str) -> T.GetApplicationResponse:
-        """
-              Get Application.
-
-              <Warning>
-        Applications are deprecated and will be removed in a future release. See details [here](https://docs.dfns.co/deprecation/applications-deprecation).
-        </Warning>
-
-              Args:
-                  app_id: ID of the application (deprecated).
-
-              Returns:
-                  T.GetApplicationResponse: The API response.
-        """  # noqa: E501
-        response = self._http.request(
-            method="GET",
-            path="/auth/apps/{appId}",
-            path_params={"appId": app_id},
-            query_params=None,
-            body=None,
-            requires_signature=False,
-        )
-        return cast(T.GetApplicationResponse, response)
-
     def list_credentials(self) -> T.ListCredentialsResponse:
         """
         List Credentials.

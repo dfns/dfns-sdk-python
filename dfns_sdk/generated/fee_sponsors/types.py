@@ -9,22 +9,22 @@ class ListFeeSponsorsResponse(TypedDict, total=False):
     """listFeeSponsors response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListFeeSponsorsQuery(TypedDict, total=False):
     """listFeeSponsors query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateFeeSponsorRequest(TypedDict, total=False):
     """createFeeSponsor request body."""
 
     name: NotRequired[str]
-    wallet_id: str
-    allow_end_user: NotRequired[bool]
+    walletId: str
+    allowEndUser: NotRequired[bool]
 
 
 class CreateFeeSponsorResponse(TypedDict, total=False):
@@ -32,7 +32,7 @@ class CreateFeeSponsorResponse(TypedDict, total=False):
 
     id: str
     name: NotRequired[str]
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -152,8 +152,8 @@ class CreateFeeSponsorResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     status: Literal["Active", "Deactivated", "Archived"]
-    date_created: str
-    allow_end_user: NotRequired[bool]
+    dateCreated: str
+    allowEndUser: NotRequired[bool]
 
 
 class GetFeeSponsorResponse(TypedDict, total=False):
@@ -161,7 +161,7 @@ class GetFeeSponsorResponse(TypedDict, total=False):
 
     id: str
     name: NotRequired[str]
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -281,8 +281,8 @@ class GetFeeSponsorResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     status: Literal["Active", "Deactivated", "Archived"]
-    date_created: str
-    allow_end_user: NotRequired[bool]
+    dateCreated: str
+    allowEndUser: NotRequired[bool]
 
 
 class DeleteFeeSponsorResponse(TypedDict, total=False):
@@ -290,7 +290,7 @@ class DeleteFeeSponsorResponse(TypedDict, total=False):
 
     id: str
     name: NotRequired[str]
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -410,8 +410,8 @@ class DeleteFeeSponsorResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     status: Literal["Active", "Deactivated", "Archived"]
-    date_created: str
-    allow_end_user: NotRequired[bool]
+    dateCreated: str
+    allowEndUser: NotRequired[bool]
 
 
 class DeactivateFeeSponsorResponse(TypedDict, total=False):
@@ -419,7 +419,7 @@ class DeactivateFeeSponsorResponse(TypedDict, total=False):
 
     id: str
     name: NotRequired[str]
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -539,8 +539,8 @@ class DeactivateFeeSponsorResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     status: Literal["Active", "Deactivated", "Archived"]
-    date_created: str
-    allow_end_user: NotRequired[bool]
+    dateCreated: str
+    allowEndUser: NotRequired[bool]
 
 
 class ActivateFeeSponsorResponse(TypedDict, total=False):
@@ -548,7 +548,7 @@ class ActivateFeeSponsorResponse(TypedDict, total=False):
 
     id: str
     name: NotRequired[str]
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -668,19 +668,19 @@ class ActivateFeeSponsorResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     status: Literal["Active", "Deactivated", "Archived"]
-    date_created: str
-    allow_end_user: NotRequired[bool]
+    dateCreated: str
+    allowEndUser: NotRequired[bool]
 
 
 class ListSponsoredFeesResponse(TypedDict, total=False):
     """listSponsoredFees response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListSponsoredFeesQuery(TypedDict, total=False):
     """listSponsoredFees query parameters."""
 
     limit: NotRequired[str]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]

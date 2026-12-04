@@ -9,15 +9,15 @@ class ListPayinsResponse(TypedDict, total=False):
     """listPayins response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListPayinsQuery(TypedDict, total=False):
     """listPayins query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
-    wallet_id: NotRequired[str]
+    paginationToken: NotRequired[str]
+    walletId: NotRequired[str]
     status: NotRequired[list[Literal["Processing", "Completed", "Failed"]]]
     provider: NotRequired[list[Literal["CircleMint", "Borderless"]]]
 
@@ -154,17 +154,17 @@ class GetPayinRecipientResponse(TypedDict, total=False):
     """getPayinRecipient response."""
 
     provider: Literal["CircleMint", "Borderless"]
-    wallet_id: str
+    walletId: str
     currency: Literal["USD", "EUR"]
     status: Literal["NotRegistered", "PendingVerification", "Active"]
-    recipient_address_id: NotRequired[str]
+    recipientAddressId: NotRequired[str]
 
 
 class GetPayinRecipientQuery(TypedDict, total=False):
     """getPayinRecipient query parameters."""
 
     provider: Literal["CircleMint", "Borderless"]
-    wallet_id: str
+    walletId: str
     currency: Literal["USD", "EUR"]
 
 
@@ -172,10 +172,10 @@ class CreatePayinRecipientResponse(TypedDict, total=False):
     """createPayinRecipient response."""
 
     provider: Literal["CircleMint", "Borderless"]
-    wallet_id: str
+    walletId: str
     currency: Literal["USD", "EUR"]
     status: Literal["NotRegistered", "PendingVerification", "Active"]
-    recipient_address_id: NotRequired[str]
+    recipientAddressId: NotRequired[str]
 
 
 class ListPayinAccountsResponse(TypedDict, total=False):
@@ -218,7 +218,7 @@ class ListPayinOptionsQuery(TypedDict, total=False):
 class RegisterPayinAccountAssetResponse(TypedDict, total=False):
     """registerPayinAccountAsset response."""
 
-    account_id: str
+    accountId: str
     name: NotRequired[str]
     assets: list[dict[str, Any]]
 

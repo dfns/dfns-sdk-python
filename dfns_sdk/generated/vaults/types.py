@@ -9,14 +9,14 @@ class ListVaultsResponse(TypedDict, total=False):
     """listVaults response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListVaultsQuery(TypedDict, total=False):
     """listVaults query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateVaultRequest(TypedDict, total=False):
@@ -24,19 +24,19 @@ class CreateVaultRequest(TypedDict, total=False):
 
     name: NotRequired[str]
     tags: NotRequired[list[str]]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class CreateVaultResponse(TypedDict, total=False):
     """createVault response."""
 
     id: str
-    org_id: str
+    orgId: str
     name: NotRequired[str]
     tags: list[str]
-    external_id: NotRequired[str]
-    date_created: str
-    date_updated: str
+    externalId: NotRequired[str]
+    dateCreated: str
+    dateUpdated: str
     addresses: NotRequired[list[dict[str, Any]]]
 
 
@@ -113,7 +113,7 @@ class CreateVaultAddressRequest(TypedDict, total=False):
 class CreateVaultAddressResponse(TypedDict, total=False):
     """createVaultAddress response."""
 
-    wallet_id: str
+    walletId: str
     network: str
     address: str
 
@@ -122,14 +122,14 @@ class ListVaultLocksResponse(TypedDict, total=False):
     """listVaultLocks response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListVaultLocksQuery(TypedDict, total=False):
     """listVaultLocks query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     network: NotRequired[str]
     tid: NotRequired[str]
 
@@ -199,7 +199,7 @@ class CreateVaultLockRequest(TypedDict, total=False):
     ]
     tid: str
     amount: str
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     reason: NotRequired[str]
     beneficiary: NotRequired[str]
 
@@ -208,20 +208,20 @@ class CreateVaultLockResponse(TypedDict, total=False):
     """createVaultLock response."""
 
     id: str
-    vault_id: str
+    vaultId: str
     network: str
     tid: str
     amount: str
     owner: str
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     reason: NotRequired[str]
     beneficiary: NotRequired[str]
-    transfer_id: NotRequired[str]
-    transfer_amount: NotRequired[str]
-    replaces_lock_id: NotRequired[str]
-    replaced_by_lock_id: NotRequired[str]
-    date_created: str
-    date_deleted: NotRequired[str]
+    transferId: NotRequired[str]
+    transferAmount: NotRequired[str]
+    replacesLockId: NotRequired[str]
+    replacedByLockId: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
 
 
 class CreateVaultTransferRequest(TypedDict, total=False):
@@ -295,14 +295,14 @@ class CreateVaultTransferRequest(TypedDict, total=False):
     tid: str
     to: str
     amount: str
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class CreateVaultTransferResponse(TypedDict, total=False):
     """createVaultTransfer response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -422,21 +422,21 @@ class CreateVaultTransferResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     metadata: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    approval_id: NotRequired[str]
-    external_id: NotRequired[str]
-    fee_sponsor_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    approvalId: NotRequired[str]
+    externalId: NotRequired[str]
+    feeSponsorId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -444,12 +444,12 @@ class GetVaultResponse(TypedDict, total=False):
     """getVault response."""
 
     id: str
-    org_id: str
+    orgId: str
     name: NotRequired[str]
     tags: list[str]
-    external_id: NotRequired[str]
-    date_created: str
-    date_updated: str
+    externalId: NotRequired[str]
+    dateCreated: str
+    dateUpdated: str
     addresses: NotRequired[list[dict[str, Any]]]
 
 
@@ -457,19 +457,19 @@ class UpdateVaultRequest(TypedDict, total=False):
     """updateVault request body."""
 
     name: NotRequired[str]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class UpdateVaultResponse(TypedDict, total=False):
     """updateVault response."""
 
     id: str
-    org_id: str
+    orgId: str
     name: NotRequired[str]
     tags: list[str]
-    external_id: NotRequired[str]
-    date_created: str
-    date_updated: str
+    externalId: NotRequired[str]
+    dateCreated: str
+    dateUpdated: str
     addresses: NotRequired[list[dict[str, Any]]]
 
 
@@ -477,45 +477,45 @@ class GetVaultLockResponse(TypedDict, total=False):
     """getVaultLock response."""
 
     id: str
-    vault_id: str
+    vaultId: str
     network: str
     tid: str
     amount: str
     owner: str
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     reason: NotRequired[str]
     beneficiary: NotRequired[str]
-    transfer_id: NotRequired[str]
-    transfer_amount: NotRequired[str]
-    replaces_lock_id: NotRequired[str]
-    replaced_by_lock_id: NotRequired[str]
-    date_created: str
-    date_deleted: NotRequired[str]
+    transferId: NotRequired[str]
+    transferAmount: NotRequired[str]
+    replacesLockId: NotRequired[str]
+    replacedByLockId: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
 
 
 class GetVaultQuarantineResponse(TypedDict, total=False):
     """getVaultQuarantine response."""
 
     id: str
-    vault_id: str
+    vaultId: str
     network: str
-    transaction_hash: str
-    kyt_result: NotRequired[dict[str, Any]]
-    date_released: NotRequired[str]
-    date_created: str
+    transactionHash: str
+    kytResult: NotRequired[dict[str, Any]]
+    dateReleased: NotRequired[str]
+    dateCreated: str
 
 
 class ListVaultAssetsResponse(TypedDict, total=False):
     """listVaultAssets response."""
 
     items: list[dict[str, Any]]
-    net_worth: dict[str, Any]
+    netWorth: dict[str, Any]
 
 
 class ListVaultAssetsQuery(TypedDict, total=False):
     """listVaultAssets query parameters."""
 
-    show_unverified: NotRequired[Any]
+    showUnverified: NotRequired[Any]
     network: NotRequired[str]
 
 
@@ -523,14 +523,14 @@ class ListVaultBalancesResponse(TypedDict, total=False):
     """listVaultBalances response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListVaultBalancesQuery(TypedDict, total=False):
     """listVaultBalances query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     kind: NotRequired[Literal["Available", "Outgoing", "Fee", "Incoming", "Locked", "Quarantined"]]
     network: NotRequired[str]
     tid: NotRequired[str]
@@ -540,14 +540,14 @@ class ListVaultHistoryResponse(TypedDict, total=False):
     """listVaultHistory response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListVaultHistoryQuery(TypedDict, total=False):
     """listVaultHistory query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     network: NotRequired[
         Literal[
             "ArbitrumOne",
@@ -693,14 +693,14 @@ class ListVaultQuarantinesResponse(TypedDict, total=False):
     """listVaultQuarantines response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListVaultQuarantinesQuery(TypedDict, total=False):
     """listVaultQuarantines query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     network: NotRequired[str]
 
 
@@ -714,37 +714,37 @@ class ReleaseQuarantineResponse(TypedDict, total=False):
     """releaseQuarantine response."""
 
     id: str
-    vault_id: str
-    quarantine_id: str
+    vaultId: str
+    quarantineId: str
     network: str
-    transaction_hash: str
-    kyt_result: NotRequired[dict[str, Any]]
+    transactionHash: str
+    kytResult: NotRequired[dict[str, Any]]
     requester: dict[str, Any]
     reason: NotRequired[str]
-    rejection_reason: NotRequired[str]
+    rejectionReason: NotRequired[str]
     status: Literal["Pending", "Executed", "Rejected"]
-    approval_id: NotRequired[str]
-    date_created: str
+    approvalId: NotRequired[str]
+    dateCreated: str
 
 
 class ReleaseVaultLockResponse(TypedDict, total=False):
     """releaseVaultLock response."""
 
     id: str
-    vault_id: str
+    vaultId: str
     network: str
     tid: str
     amount: str
     owner: str
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     reason: NotRequired[str]
     beneficiary: NotRequired[str]
-    transfer_id: NotRequired[str]
-    transfer_amount: NotRequired[str]
-    replaces_lock_id: NotRequired[str]
-    replaced_by_lock_id: NotRequired[str]
-    date_created: str
-    date_deleted: NotRequired[str]
+    transferId: NotRequired[str]
+    transferAmount: NotRequired[str]
+    replacesLockId: NotRequired[str]
+    replacedByLockId: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
 
 
 class TagVaultRequest(TypedDict, total=False):
@@ -781,7 +781,7 @@ class TransferVaultLockResponse(TypedDict, total=False):
     """transferVaultLock response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -901,21 +901,21 @@ class TransferVaultLockResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     metadata: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    approval_id: NotRequired[str]
-    external_id: NotRequired[str]
-    fee_sponsor_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    approvalId: NotRequired[str]
+    externalId: NotRequired[str]
+    feeSponsorId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -930,17 +930,17 @@ class ReplaceVaultLockResponse(TypedDict, total=False):
     """replaceVaultLock response."""
 
     id: str
-    vault_id: str
+    vaultId: str
     network: str
     tid: str
     amount: str
     owner: str
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     reason: NotRequired[str]
     beneficiary: NotRequired[str]
-    transfer_id: NotRequired[str]
-    transfer_amount: NotRequired[str]
-    replaces_lock_id: NotRequired[str]
-    replaced_by_lock_id: NotRequired[str]
-    date_created: str
-    date_deleted: NotRequired[str]
+    transferId: NotRequired[str]
+    transferAmount: NotRequired[str]
+    replacesLockId: NotRequired[str]
+    replacedByLockId: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]

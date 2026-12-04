@@ -8,26 +8,26 @@ from typing_extensions import NotRequired
 class CancelFleetOperationRequest(TypedDict, total=False):
     """cancelFleetOperation request body."""
 
-    group_id: str
+    groupId: str
     reason: NotRequired[str]
 
 
 class CancelFleetOperationResponse(TypedDict, total=False):
     """cancelFleetOperation response."""
 
-    group_id: str
-    store_id: str
-    org_id: str
+    groupId: str
+    storeId: str
+    orgId: str
     status: Literal["Initialized", "InReview", "Rejected", "Approved", "Canceled"]
-    created_by: str
-    submitted_by: Any
-    date_submitted: Any
-    reviewed_by: Any
-    date_reviewed: Any
-    canceled_by: Any
-    date_canceled: Any
+    createdBy: str
+    submittedBy: Any
+    dateSubmitted: Any
+    reviewedBy: Any
+    dateReviewed: Any
+    canceledBy: Any
+    dateCanceled: Any
     reason: Any
-    date_created: str
+    dateCreated: str
     operations: list[dict[str, Any]]
 
 
@@ -35,50 +35,50 @@ class CreateAddMacUserInputRequest(TypedDict, total=False):
     """createAddMacUserInput request body."""
 
     kind: Literal["AddMacUser"]
-    mac_target_serial: str
-    hsm_target_serial: str
+    macTargetSerial: str
+    hsmTargetSerial: str
 
 
 class CreateAddProvisionerInputRequest(TypedDict, total=False):
     """createAddProvisionerInput request body."""
 
     kind: Literal["AddProvisioner"]
-    yubikey_serial: str
-    hsm_target_serial: str
+    yubikeySerial: str
+    hsmTargetSerial: str
 
 
 class CreateCloneInputRequest(TypedDict, total=False):
     """createCloneInput request body."""
 
     kind: Literal["Clone"]
-    hsm_source_serial: str
-    hsm_target_serial: str
-    mac_target_serial: NotRequired[str]
+    hsmSourceSerial: str
+    hsmTargetSerial: str
+    macTargetSerial: NotRequired[str]
 
 
 class CreateGenesisInputRequest(TypedDict, total=False):
     """createGenesisInput request body."""
 
     kind: Literal["Genesis"]
-    num_provisioners: int
-    num_operational: int
-    num_secp256k1: int
-    num_ed25519: int
-    hsm_genesis_serial: str
-    mac_genesis_serial: NotRequired[str]
-    hsm_genesis_firmware_version: NotRequired[Literal["2.4"]]
-    debug_options: NotRequired[dict[str, Any]]
+    numProvisioners: int
+    numOperational: int
+    numSecp256k1: int
+    numEd25519: int
+    hsmGenesisSerial: str
+    macGenesisSerial: NotRequired[str]
+    hsmGenesisFirmwareVersion: NotRequired[Literal["2.4"]]
+    debugOptions: NotRequired[dict[str, Any]]
 
 
 class CreateKeyHarvestInputRequest(TypedDict, total=False):
     """createKeyHarvestInput request body."""
 
     kind: Literal["KeyHarvest"]
-    hsm_target_serial: str
-    mac_target_serial: str
-    mac_target_username: str
-    num_secp256k1: NotRequired[int]
-    num_ed25519: NotRequired[int]
+    hsmTargetSerial: str
+    macTargetSerial: str
+    macTargetUsername: str
+    numSecp256k1: NotRequired[int]
+    numEd25519: NotRequired[int]
 
 
 class CreateOnchainSignInputRequest(TypedDict, total=False):
@@ -90,7 +90,7 @@ class CreateOnchainSignInputRequest(TypedDict, total=False):
 class CreateProofOfControlInputRequest(TypedDict, total=False):
     """createProofOfControlInput request body."""
 
-    wallet_ids: list[str]
+    walletIds: list[str]
 
 
 class ListKeyStoresResponse(TypedDict, total=False):
@@ -108,8 +108,8 @@ class ListSignersResponse(TypedDict, total=False):
 class SubmitAddMacUserOutputRequest(TypedDict, total=False):
     """submitAddMacUserOutput request body."""
 
-    file_checksum: str
-    output_json: dict[str, Any]
+    fileChecksum: str
+    outputJson: dict[str, Any]
 
 
 class SubmitAddMacUserOutputResponse(TypedDict, total=False):
@@ -121,8 +121,8 @@ class SubmitAddMacUserOutputResponse(TypedDict, total=False):
 class SubmitAddProvisionerOutputRequest(TypedDict, total=False):
     """submitAddProvisionerOutput request body."""
 
-    file_checksum: str
-    output_json: dict[str, Any]
+    fileChecksum: str
+    outputJson: dict[str, Any]
 
 
 class SubmitAddProvisionerOutputResponse(TypedDict, total=False):
@@ -134,8 +134,8 @@ class SubmitAddProvisionerOutputResponse(TypedDict, total=False):
 class SubmitCloneOutputRequest(TypedDict, total=False):
     """submitCloneOutput request body."""
 
-    file_checksum: str
-    output_json: dict[str, Any]
+    fileChecksum: str
+    outputJson: dict[str, Any]
 
 
 class SubmitCloneOutputResponse(TypedDict, total=False):
@@ -147,8 +147,8 @@ class SubmitCloneOutputResponse(TypedDict, total=False):
 class SubmitGenesisOutputRequest(TypedDict, total=False):
     """submitGenesisOutput request body."""
 
-    file_checksum: str
-    output_json: dict[str, Any]
+    fileChecksum: str
+    outputJson: dict[str, Any]
 
 
 class SubmitGenesisOutputResponse(TypedDict, total=False):
@@ -160,8 +160,8 @@ class SubmitGenesisOutputResponse(TypedDict, total=False):
 class SubmitKeyHarvestOutputRequest(TypedDict, total=False):
     """submitKeyHarvestOutput request body."""
 
-    file_checksum: str
-    output_json: dict[str, Any]
+    fileChecksum: str
+    outputJson: dict[str, Any]
 
 
 class SubmitKeyHarvestOutputResponse(TypedDict, total=False):
@@ -173,8 +173,8 @@ class SubmitKeyHarvestOutputResponse(TypedDict, total=False):
 class SubmitOnchainSignOutputRequest(TypedDict, total=False):
     """submitOnchainSignOutput request body."""
 
-    file_checksum: str
-    output_json: dict[str, Any]
+    fileChecksum: str
+    outputJson: dict[str, Any]
 
 
 class SubmitOnchainSignOutputResponse(TypedDict, total=False):
@@ -186,8 +186,8 @@ class SubmitOnchainSignOutputResponse(TypedDict, total=False):
 class SubmitProofOfControlOutputRequest(TypedDict, total=False):
     """submitProofOfControlOutput request body."""
 
-    file_checksum: str
-    output_json: dict[str, Any]
+    fileChecksum: str
+    outputJson: dict[str, Any]
 
 
 class SubmitProofOfControlOutputResponse(TypedDict, total=False):
