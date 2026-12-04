@@ -8,45 +8,44 @@ from typing_extensions import NotRequired
 class CreateUserActionSignatureRequest(TypedDict, total=False):
     """createUserActionSignature request body."""
 
-    challenge_identifier: str
-    first_factor: dict[str, Any]
-    second_factor: NotRequired[dict[str, Any]]
+    challengeIdentifier: str
+    firstFactor: dict[str, Any]
+    secondFactor: NotRequired[dict[str, Any]]
 
 
 class CreateUserActionSignatureResponse(TypedDict, total=False):
     """createUserActionSignature response."""
 
-    user_action: str
+    userAction: str
 
 
 class CreateUserActionChallengeRequest(TypedDict, total=False):
     """createUserActionChallenge request body."""
 
-    user_action_server_kind: NotRequired[Literal["Api"]]
-    user_action_http_method: Literal["POST", "PUT", "DELETE", "GET"]
-    user_action_http_path: str
-    user_action_payload: str
+    userActionServerKind: NotRequired[Literal["Api"]]
+    userActionHttpMethod: Literal["POST", "PUT", "DELETE", "GET"]
+    userActionHttpPath: str
+    userActionPayload: str
 
 
 class CreateUserActionChallengeResponse(TypedDict, total=False):
     """createUserActionChallenge response."""
 
     challenge: str
-    challenge_identifier: str
-    rp: NotRequired[dict[str, Any]]
-    supported_credential_kinds: list[dict[str, Any]]
-    user_verification: Literal["required", "preferred", "discouraged"]
+    challengeIdentifier: str
+    supportedCredentialKinds: list[dict[str, Any]]
+    userVerification: Literal["required", "preferred", "discouraged"]
     attestation: Literal["none", "indirect", "direct", "enterprise"]
-    allow_credentials: dict[str, Any]
-    external_authentication_url: str
+    allowCredentials: dict[str, Any]
+    externalAuthenticationUrl: str
 
 
 class ListAuditLogsQuery(TypedDict, total=False):
     """listAuditLogs query parameters."""
 
-    start_time: str
-    end_time: str
-    user_id: NotRequired[str]
+    startTime: str
+    endTime: str
+    userId: NotRequired[str]
 
 
 class GetAuditLogResponse(TypedDict, total=False):
@@ -54,35 +53,15 @@ class GetAuditLogResponse(TypedDict, total=False):
 
     id: str
     action: str
-    action_token: str
-    user_id: Any
+    actionToken: str
+    userId: Any
     username: Any
-    date_performed: str
-    date_signed: str
-    date_resolved: str
-    response_status: Any
-    response_error: Any
-    first_factor_credential: dict[str, Any]
-
-
-class ListApplicationsResponse(TypedDict, total=False):
-    """listApplications response."""
-
-    items: list[dict[str, Any]]
-
-
-class GetApplicationResponse(TypedDict, total=False):
-    """getApplication response."""
-
-    app_id: str
-    kind: Literal["ServerSideApplication", "ClientSideApplication"]
-    org_id: str
-    expected_rp_id: NotRequired[str]
-    name: str
-    is_active: bool
-    expected_origin: NotRequired[str]
-    permission_assignments: list[dict[str, Any]]
-    access_tokens: list[dict[str, Any]]
+    datePerformed: str
+    dateSigned: str
+    dateResolved: str
+    responseStatus: Any
+    responseError: Any
+    firstFactorCredential: dict[str, Any]
 
 
 class ListCredentialsResponse(TypedDict, total=False):
@@ -94,27 +73,27 @@ class ListCredentialsResponse(TypedDict, total=False):
 class CreateCredentialResponse(TypedDict, total=False):
     """createCredential response."""
 
-    kind: Literal["Fido2", "Key", "Password", "PasswordProtectedKey", "RecoveryKey", "SessionKey", "Totp"]
-    credential_id: str
-    credential_uuid: str
-    date_created: str
-    is_active: bool
+    kind: Literal["Fido2", "Key", "PasswordProtectedKey", "RecoveryKey", "SessionKey"]
+    credentialId: str
+    credentialUuid: str
+    dateCreated: str
+    isActive: bool
     name: str
-    public_key: str
-    relying_party_id: str
+    publicKey: str
+    relyingPartyId: str
     origin: str
 
 
 class CreateCredentialChallengeRequest(TypedDict, total=False):
     """createCredentialChallenge request body."""
 
-    kind: Literal["Fido2", "Key", "Password", "PasswordProtectedKey", "RecoveryKey", "Totp"]
+    kind: Literal["Fido2", "Key", "PasswordProtectedKey", "RecoveryKey"]
 
 
 class ActivateCredentialRequest(TypedDict, total=False):
     """activateCredential request body."""
 
-    credential_uuid: str
+    credentialUuid: str
 
 
 class ActivateCredentialResponse(TypedDict, total=False):
@@ -132,7 +111,7 @@ class DeleteCredentialResponse(TypedDict, total=False):
 class DeactivateCredentialRequest(TypedDict, total=False):
     """deactivateCredential request body."""
 
-    credential_uuid: str
+    credentialUuid: str
 
 
 class DeactivateCredentialResponse(TypedDict, total=False):
@@ -157,21 +136,21 @@ class CreateCredentialCodeResponse(TypedDict, total=False):
 class CreateCredentialChallengeWithCodeRequest(TypedDict, total=False):
     """createCredentialChallengeWithCode request body."""
 
-    credential_kind: Literal["Fido2", "Key", "Password", "PasswordProtectedKey", "RecoveryKey", "Totp"]
+    credentialKind: Literal["Fido2", "Key", "PasswordProtectedKey", "RecoveryKey"]
     code: str
 
 
 class CreateCredentialWithCodeResponse(TypedDict, total=False):
     """createCredentialWithCode response."""
 
-    kind: Literal["Fido2", "Key", "Password", "PasswordProtectedKey", "RecoveryKey", "SessionKey", "Totp"]
-    credential_id: str
-    credential_uuid: str
-    date_created: str
-    is_active: bool
+    kind: Literal["Fido2", "Key", "PasswordProtectedKey", "RecoveryKey", "SessionKey"]
+    credentialId: str
+    credentialUuid: str
+    dateCreated: str
+    isActive: bool
     name: str
-    public_key: str
-    relying_party_id: str
+    publicKey: str
+    relyingPartyId: str
     origin: str
 
 
@@ -179,22 +158,21 @@ class CreateLoginChallengeRequest(TypedDict, total=False):
     """createLoginChallenge request body."""
 
     username: NotRequired[str]
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
-    login_code: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
+    loginCode: NotRequired[str]
 
 
 class CreateLoginChallengeResponse(TypedDict, total=False):
     """createLoginChallenge response."""
 
     challenge: str
-    challenge_identifier: str
-    rp: NotRequired[dict[str, Any]]
-    supported_credential_kinds: list[dict[str, Any]]
-    user_verification: Literal["required", "preferred", "discouraged"]
+    challengeIdentifier: str
+    supportedCredentialKinds: list[dict[str, Any]]
+    userVerification: Literal["required", "preferred", "discouraged"]
     attestation: Literal["none", "indirect", "direct", "enterprise"]
-    allow_credentials: dict[str, Any]
-    external_authentication_url: str
+    allowCredentials: dict[str, Any]
+    externalAuthenticationUrl: str
 
 
 class DelegatedLoginRequest(TypedDict, total=False):
@@ -214,15 +192,15 @@ class DelegatedLoginResponse(TypedDict, total=False):
 class LoginRequest(TypedDict, total=False):
     """login request body."""
 
-    challenge_identifier: str
-    first_factor: dict[str, Any]
-    second_factor: NotRequired[dict[str, Any]]
+    challengeIdentifier: str
+    firstFactor: dict[str, Any]
+    secondFactor: NotRequired[dict[str, Any]]
 
 
 class LogoutRequest(TypedDict, total=False):
     """logout request body."""
 
-    all_sessions: NotRequired[bool]
+    allSessions: NotRequired[bool]
 
 
 class LogoutResponse(TypedDict, total=False):
@@ -234,14 +212,14 @@ class LogoutResponse(TypedDict, total=False):
 class OidcLoginCredentialsResponse(TypedDict, total=False):
     """oidcLoginCredentials response."""
 
-    kind: Literal["Fido2", "Key", "Password", "PasswordProtectedKey", "RecoveryKey", "SessionKey", "Totp"]
-    credential_id: str
-    credential_uuid: str
-    date_created: str
-    is_active: bool
+    kind: Literal["Fido2", "Key", "PasswordProtectedKey", "RecoveryKey", "SessionKey"]
+    credentialId: str
+    credentialUuid: str
+    dateCreated: str
+    isActive: bool
     name: str
-    public_key: str
-    relying_party_id: str
+    publicKey: str
+    relyingPartyId: str
     origin: str
 
 
@@ -258,30 +236,30 @@ class OidcLoginResponse(TypedDict, total=False):
     token: str
     expiry: NotRequired[float]
     identity: NotRequired[dict[str, Any]]
-    credential_challenge: NotRequired[dict[str, Any]]
+    credentialChallenge: NotRequired[dict[str, Any]]
 
 
 class OidcLoginInitRequest(TypedDict, total=False):
     """oidcLoginInit request body."""
 
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
-    redirect_uri: str
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
+    redirectUri: str
     nonce: NotRequired[str]
 
 
 class OidcLoginInitResponse(TypedDict, total=False):
     """oidcLoginInit response."""
 
-    redirect_url: str
+    redirectUrl: str
 
 
 class SendLoginCodeRequest(TypedDict, total=False):
     """sendLoginCode request body."""
 
     username: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
 
 
 class SendLoginCodeResponse(TypedDict, total=False):
@@ -293,9 +271,9 @@ class SendLoginCodeResponse(TypedDict, total=False):
 class SocialLoginRequest(TypedDict, total=False):
     """socialLogin request body."""
 
-    org_id: NotRequired[str]
-    social_login_provider_kind: Literal["Oidc"]
-    id_token: str
+    orgId: NotRequired[str]
+    socialLoginProviderKind: Literal["Oidc"]
+    idToken: str
 
 
 class SocialLoginResponse(TypedDict, total=False):
@@ -324,16 +302,16 @@ class SsoLoginResponse(TypedDict, total=False):
 class SsoLoginInitRequest(TypedDict, total=False):
     """ssoLoginInit request body."""
 
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
-    client_id: str
-    redirect_uri: str
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
+    clientId: str
+    redirectUri: str
 
 
 class SsoLoginInitResponse(TypedDict, total=False):
     """ssoLoginInit response."""
 
-    sso_redirect_url: str
+    ssoRedirectUrl: str
 
 
 class ExchangeAccessTokenRequest(TypedDict, total=False):
@@ -358,150 +336,143 @@ class CreatePersonalAccessTokenRequest(TypedDict, total=False):
     """createPersonalAccessToken request body."""
 
     name: str
-    public_key: str
-    permission_id: NotRequired[str]
-    external_id: NotRequired[str]
-    days_valid: NotRequired[int]
-    seconds_valid: NotRequired[int]
+    publicKey: str
+    permissionId: NotRequired[str]
+    externalId: NotRequired[str]
+    daysValid: NotRequired[int]
+    secondsValid: NotRequired[int]
 
 
 class CreatePersonalAccessTokenResponse(TypedDict, total=False):
     """createPersonalAccessToken response."""
 
-    access_token: str
-    date_created: str
-    cred_id: str
-    is_active: bool
-    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp", "Application"]
-    linked_user_id: str
-    linked_app_id: str
+    accessToken: str
+    dateCreated: str
+    credId: str
+    isActive: bool
+    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
+    linkedUserId: str
     name: str
-    org_id: str
-    public_key: str
-    token_id: str
-    permission_assignments: list[dict[str, Any]]
+    orgId: str
+    publicKey: str
+    tokenId: str
+    permissionAssignments: list[dict[str, Any]]
 
 
 class GetPersonalAccessTokenResponse(TypedDict, total=False):
     """getPersonalAccessToken response."""
 
-    access_token: NotRequired[str]
-    date_created: str
-    cred_id: str
-    is_active: bool
-    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp", "Application"]
-    linked_user_id: str
-    linked_app_id: str
+    accessToken: NotRequired[str]
+    dateCreated: str
+    credId: str
+    isActive: bool
+    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
+    linkedUserId: str
     name: str
-    org_id: str
-    permission_assignments: list[dict[str, Any]]
-    public_key: str
-    token_id: str
+    orgId: str
+    permissionAssignments: list[dict[str, Any]]
+    publicKey: str
+    tokenId: str
 
 
 class UpdatePersonalAccessTokenRequest(TypedDict, total=False):
     """updatePersonalAccessToken request body."""
 
     name: NotRequired[str]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class UpdatePersonalAccessTokenResponse(TypedDict, total=False):
     """updatePersonalAccessToken response."""
 
-    access_token: NotRequired[str]
-    date_created: str
-    cred_id: str
-    is_active: bool
-    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp", "Application"]
-    linked_user_id: str
-    linked_app_id: str
+    accessToken: NotRequired[str]
+    dateCreated: str
+    credId: str
+    isActive: bool
+    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
+    linkedUserId: str
     name: str
-    org_id: str
-    permission_assignments: list[dict[str, Any]]
-    public_key: str
-    token_id: str
+    orgId: str
+    permissionAssignments: list[dict[str, Any]]
+    publicKey: str
+    tokenId: str
 
 
 class DeletePersonalAccessTokenResponse(TypedDict, total=False):
     """deletePersonalAccessToken response."""
 
-    access_token: NotRequired[str]
-    date_created: str
-    cred_id: str
-    is_active: bool
-    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp", "Application"]
-    linked_user_id: str
-    linked_app_id: str
+    accessToken: NotRequired[str]
+    dateCreated: str
+    credId: str
+    isActive: bool
+    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
+    linkedUserId: str
     name: str
-    org_id: str
-    permission_assignments: list[dict[str, Any]]
-    public_key: str
-    token_id: str
+    orgId: str
+    permissionAssignments: list[dict[str, Any]]
+    publicKey: str
+    tokenId: str
 
 
 class ActivatePersonalAccessTokenResponse(TypedDict, total=False):
     """activatePersonalAccessToken response."""
 
-    access_token: NotRequired[str]
-    date_created: str
-    cred_id: str
-    is_active: bool
-    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp", "Application"]
-    linked_user_id: str
-    linked_app_id: str
+    accessToken: NotRequired[str]
+    dateCreated: str
+    credId: str
+    isActive: bool
+    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
+    linkedUserId: str
     name: str
-    org_id: str
-    permission_assignments: list[dict[str, Any]]
-    public_key: str
-    token_id: str
+    orgId: str
+    permissionAssignments: list[dict[str, Any]]
+    publicKey: str
+    tokenId: str
 
 
 class DeactivatePersonalAccessTokenResponse(TypedDict, total=False):
     """deactivatePersonalAccessToken response."""
 
-    access_token: NotRequired[str]
-    date_created: str
-    cred_id: str
-    is_active: bool
-    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp", "Application"]
-    linked_user_id: str
-    linked_app_id: str
+    accessToken: NotRequired[str]
+    dateCreated: str
+    credId: str
+    isActive: bool
+    kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
+    linkedUserId: str
     name: str
-    org_id: str
-    permission_assignments: list[dict[str, Any]]
-    public_key: str
-    token_id: str
+    orgId: str
+    permissionAssignments: list[dict[str, Any]]
+    publicKey: str
+    tokenId: str
 
 
 class CreateDelegatedRecoveryChallengeRequest(TypedDict, total=False):
     """createDelegatedRecoveryChallenge request body."""
 
     username: str
-    credential_id: str
+    credentialId: str
 
 
 class CreateDelegatedRecoveryChallengeResponse(TypedDict, total=False):
     """createDelegatedRecoveryChallenge response."""
 
     user: dict[str, Any]
-    temporary_authentication_token: str
+    temporaryAuthenticationToken: str
     challenge: str
-    rp: NotRequired[dict[str, Any]]
-    supported_credential_kinds: dict[str, Any]
-    authenticator_selection: dict[str, Any]
+    supportedCredentialKinds: dict[str, Any]
+    authenticatorSelection: dict[str, Any]
     attestation: Literal["none", "indirect", "direct", "enterprise"]
-    pub_key_cred_params: list[dict[str, Any]]
-    exclude_credentials: list[dict[str, Any]]
-    otp_url: str
-    allowed_recovery_credentials: list[dict[str, Any]]
+    pubKeyCredParams: list[dict[str, Any]]
+    excludeCredentials: list[dict[str, Any]]
+    otpUrl: str
+    allowedRecoveryCredentials: list[dict[str, Any]]
 
 
 class RecoverRequest(TypedDict, total=False):
     """recover request body."""
 
     recovery: dict[str, Any]
-    new_credentials: dict[str, Any]
+    newCredentials: dict[str, Any]
 
 
 class RecoverResponse(TypedDict, total=False):
@@ -515,34 +486,33 @@ class CreateRecoveryChallengeRequest(TypedDict, total=False):
     """createRecoveryChallenge request body."""
 
     username: str
-    verification_code: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
-    credential_id: str
+    verificationCode: str
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
+    credentialId: str
 
 
 class CreateRecoveryChallengeResponse(TypedDict, total=False):
     """createRecoveryChallenge response."""
 
     user: dict[str, Any]
-    temporary_authentication_token: str
+    temporaryAuthenticationToken: str
     challenge: str
-    rp: NotRequired[dict[str, Any]]
-    supported_credential_kinds: dict[str, Any]
-    authenticator_selection: dict[str, Any]
+    supportedCredentialKinds: dict[str, Any]
+    authenticatorSelection: dict[str, Any]
     attestation: Literal["none", "indirect", "direct", "enterprise"]
-    pub_key_cred_params: list[dict[str, Any]]
-    exclude_credentials: list[dict[str, Any]]
-    otp_url: str
-    allowed_recovery_credentials: list[dict[str, Any]]
+    pubKeyCredParams: list[dict[str, Any]]
+    excludeCredentials: list[dict[str, Any]]
+    otpUrl: str
+    allowedRecoveryCredentials: list[dict[str, Any]]
 
 
 class SendRecoveryCodeRequest(TypedDict, total=False):
     """sendRecoveryCode request body."""
 
     username: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
 
 
 class SendRecoveryCodeResponse(TypedDict, total=False):
@@ -556,77 +526,74 @@ class CreateDelegatedRegistrationChallengeRequest(TypedDict, total=False):
 
     email: str
     kind: Literal["CustomerEmployee", "EndUser"]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class CreateDelegatedRegistrationChallengeResponse(TypedDict, total=False):
     """createDelegatedRegistrationChallenge response."""
 
     user: dict[str, Any]
-    temporary_authentication_token: str
+    temporaryAuthenticationToken: str
     challenge: str
-    rp: NotRequired[dict[str, Any]]
-    supported_credential_kinds: dict[str, Any]
-    authenticator_selection: dict[str, Any]
+    supportedCredentialKinds: dict[str, Any]
+    authenticatorSelection: dict[str, Any]
     attestation: Literal["none", "indirect", "direct", "enterprise"]
-    pub_key_cred_params: list[dict[str, Any]]
-    exclude_credentials: list[dict[str, Any]]
-    otp_url: str
+    pubKeyCredParams: list[dict[str, Any]]
+    excludeCredentials: list[dict[str, Any]]
+    otpUrl: str
 
 
 class CreateRegistrationChallengeRequest(TypedDict, total=False):
     """createRegistrationChallenge request body."""
 
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     username: str
-    registration_code: str
+    registrationCode: str
 
 
 class CreateRegistrationChallengeResponse(TypedDict, total=False):
     """createRegistrationChallenge response."""
 
     user: dict[str, Any]
-    temporary_authentication_token: str
+    temporaryAuthenticationToken: str
     challenge: str
-    rp: NotRequired[dict[str, Any]]
-    supported_credential_kinds: dict[str, Any]
-    authenticator_selection: dict[str, Any]
+    supportedCredentialKinds: dict[str, Any]
+    authenticatorSelection: dict[str, Any]
     attestation: Literal["none", "indirect", "direct", "enterprise"]
-    pub_key_cred_params: list[dict[str, Any]]
-    exclude_credentials: list[dict[str, Any]]
-    otp_url: str
+    pubKeyCredParams: list[dict[str, Any]]
+    excludeCredentials: list[dict[str, Any]]
+    otpUrl: str
 
 
 class CreateSocialRegistrationChallengeRequest(TypedDict, total=False):
     """createSocialRegistrationChallenge request body."""
 
-    org_id: NotRequired[str]
-    social_login_provider_kind: Literal["Oidc"]
-    id_token: str
+    orgId: NotRequired[str]
+    socialLoginProviderKind: Literal["Oidc"]
+    idToken: str
 
 
 class CreateSocialRegistrationChallengeResponse(TypedDict, total=False):
     """createSocialRegistrationChallenge response."""
 
     user: dict[str, Any]
-    temporary_authentication_token: str
+    temporaryAuthenticationToken: str
     challenge: str
-    rp: NotRequired[dict[str, Any]]
-    supported_credential_kinds: dict[str, Any]
-    authenticator_selection: dict[str, Any]
+    supportedCredentialKinds: dict[str, Any]
+    authenticatorSelection: dict[str, Any]
     attestation: Literal["none", "indirect", "direct", "enterprise"]
-    pub_key_cred_params: list[dict[str, Any]]
-    exclude_credentials: list[dict[str, Any]]
-    otp_url: str
+    pubKeyCredParams: list[dict[str, Any]]
+    excludeCredentials: list[dict[str, Any]]
+    otpUrl: str
 
 
 class RegisterRequest(TypedDict, total=False):
     """register request body."""
 
-    first_factor_credential: dict[str, Any]
-    second_factor_credential: NotRequired[dict[str, Any]]
-    recovery_credential: NotRequired[dict[str, Any]]
+    firstFactorCredential: dict[str, Any]
+    secondFactorCredential: NotRequired[dict[str, Any]]
+    recoveryCredential: NotRequired[dict[str, Any]]
 
 
 class RegisterResponse(TypedDict, total=False):
@@ -639,9 +606,9 @@ class RegisterResponse(TypedDict, total=False):
 class RegisterEndUserRequest(TypedDict, total=False):
     """registerEndUser request body."""
 
-    first_factor_credential: dict[str, Any]
-    second_factor_credential: NotRequired[dict[str, Any]]
-    recovery_credential: NotRequired[dict[str, Any]]
+    firstFactorCredential: dict[str, Any]
+    secondFactorCredential: NotRequired[dict[str, Any]]
+    recoveryCredential: NotRequired[dict[str, Any]]
     wallets: list[dict[str, Any]]
 
 
@@ -658,8 +625,8 @@ class ResendRegistrationCodeRequest(TypedDict, total=False):
     """resendRegistrationCode request body."""
 
     username: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
 
 
 class ResendRegistrationCodeResponse(TypedDict, total=False):
@@ -678,46 +645,46 @@ class CreateServiceAccountRequest(TypedDict, total=False):
     """createServiceAccount request body."""
 
     name: str
-    public_key: str
-    permission_id: NotRequired[str]
-    external_id: NotRequired[str]
-    days_valid: NotRequired[int]
-    federated_identity: NotRequired[dict[str, Any]]
+    publicKey: str
+    permissionId: NotRequired[str]
+    externalId: NotRequired[str]
+    daysValid: NotRequired[int]
+    federatedIdentity: NotRequired[dict[str, Any]]
 
 
 class CreateServiceAccountResponse(TypedDict, total=False):
     """createServiceAccount response."""
 
-    user_info: dict[str, Any]
-    access_tokens: list[dict[str, Any]]
+    userInfo: dict[str, Any]
+    accessTokens: list[dict[str, Any]]
 
 
 class GetServiceAccountResponse(TypedDict, total=False):
     """getServiceAccount response."""
 
-    user_info: dict[str, Any]
-    access_tokens: list[dict[str, Any]]
+    userInfo: dict[str, Any]
+    accessTokens: list[dict[str, Any]]
 
 
 class UpdateServiceAccountRequest(TypedDict, total=False):
     """updateServiceAccount request body."""
 
     name: NotRequired[str]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class UpdateServiceAccountResponse(TypedDict, total=False):
     """updateServiceAccount response."""
 
-    user_info: dict[str, Any]
-    access_tokens: list[dict[str, Any]]
+    userInfo: dict[str, Any]
+    accessTokens: list[dict[str, Any]]
 
 
 class DeleteServiceAccountResponse(TypedDict, total=False):
     """deleteServiceAccount response."""
 
-    user_info: dict[str, Any]
-    access_tokens: list[dict[str, Any]]
+    userInfo: dict[str, Any]
+    accessTokens: list[dict[str, Any]]
 
 
 class DeleteServiceAccountQuery(TypedDict, total=False):
@@ -729,8 +696,8 @@ class DeleteServiceAccountQuery(TypedDict, total=False):
 class ActivateServiceAccountResponse(TypedDict, total=False):
     """activateServiceAccount response."""
 
-    user_info: dict[str, Any]
-    access_tokens: list[dict[str, Any]]
+    userInfo: dict[str, Any]
+    accessTokens: list[dict[str, Any]]
 
 
 class DeactivateServiceAccountRequest(TypedDict, total=False):
@@ -742,28 +709,28 @@ class DeactivateServiceAccountRequest(TypedDict, total=False):
 class DeactivateServiceAccountResponse(TypedDict, total=False):
     """deactivateServiceAccount response."""
 
-    user_info: dict[str, Any]
-    access_tokens: list[dict[str, Any]]
+    userInfo: dict[str, Any]
+    accessTokens: list[dict[str, Any]]
 
 
 class CreateServiceAccountCredentialRequest(TypedDict, total=False):
     """createServiceAccountCredential request body."""
 
-    public_key: str
+    publicKey: str
     name: NotRequired[str]
 
 
 class CreateServiceAccountCredentialResponse(TypedDict, total=False):
     """createServiceAccountCredential response."""
 
-    kind: Literal["Fido2", "Key", "Password", "PasswordProtectedKey", "RecoveryKey", "SessionKey", "Totp"]
-    credential_id: str
-    credential_uuid: str
-    date_created: str
-    is_active: bool
+    kind: Literal["Fido2", "Key", "PasswordProtectedKey", "RecoveryKey", "SessionKey"]
+    credentialId: str
+    credentialUuid: str
+    dateCreated: str
+    isActive: bool
     name: str
-    public_key: str
-    relying_party_id: str
+    publicKey: str
+    relyingPartyId: str
     origin: str
 
 
@@ -778,18 +745,18 @@ class ActivateUserResponse(TypedDict, total=False):
 
     username: str
     name: str
-    user_id: str
+    userId: str
     kind: Literal["TenantUser", "CustomerEmployee", "EndUser"]
-    credential_uuid: str
-    credential_id: NotRequired[str]
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    credentialUuid: str
+    credentialId: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     permissions: NotRequired[list[str]]
-    is_active: bool
-    is_service_account: bool
-    is_registered: bool
-    is_s_s_o_required: bool
-    permission_assignments: list[dict[str, Any]]
+    isActive: bool
+    isServiceAccount: bool
+    isRegistered: bool
+    isSSORequired: bool
+    permissionAssignments: list[dict[str, Any]]
 
 
 class DeactivateUserRequest(TypedDict, total=False):
@@ -803,18 +770,18 @@ class DeactivateUserResponse(TypedDict, total=False):
 
     username: str
     name: str
-    user_id: str
+    userId: str
     kind: Literal["TenantUser", "CustomerEmployee", "EndUser"]
-    credential_uuid: str
-    credential_id: NotRequired[str]
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    credentialUuid: str
+    credentialId: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     permissions: NotRequired[list[str]]
-    is_active: bool
-    is_service_account: bool
-    is_registered: bool
-    is_s_s_o_required: bool
-    permission_assignments: list[dict[str, Any]]
+    isActive: bool
+    isServiceAccount: bool
+    isRegistered: bool
+    isSSORequired: bool
+    permissionAssignments: list[dict[str, Any]]
 
 
 class GetUserResponse(TypedDict, total=False):
@@ -822,24 +789,24 @@ class GetUserResponse(TypedDict, total=False):
 
     username: str
     name: str
-    user_id: str
+    userId: str
     kind: Literal["TenantUser", "CustomerEmployee", "EndUser"]
-    credential_uuid: str
-    credential_id: NotRequired[str]
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    credentialUuid: str
+    credentialId: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     permissions: NotRequired[list[str]]
-    is_active: bool
-    is_service_account: bool
-    is_registered: bool
-    is_s_s_o_required: bool
-    permission_assignments: list[dict[str, Any]]
+    isActive: bool
+    isServiceAccount: bool
+    isRegistered: bool
+    isSSORequired: bool
+    permissionAssignments: list[dict[str, Any]]
 
 
 class UpdateUserRequest(TypedDict, total=False):
     """updateUser request body."""
 
-    is_s_s_o_required: bool
+    isSSORequired: bool
 
 
 class UpdateUserResponse(TypedDict, total=False):
@@ -847,18 +814,18 @@ class UpdateUserResponse(TypedDict, total=False):
 
     username: str
     name: str
-    user_id: str
+    userId: str
     kind: Literal["TenantUser", "CustomerEmployee", "EndUser"]
-    credential_uuid: str
-    credential_id: NotRequired[str]
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    credentialUuid: str
+    credentialId: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     permissions: NotRequired[list[str]]
-    is_active: bool
-    is_service_account: bool
-    is_registered: bool
-    is_s_s_o_required: bool
-    permission_assignments: list[dict[str, Any]]
+    isActive: bool
+    isServiceAccount: bool
+    isRegistered: bool
+    isSSORequired: bool
+    permissionAssignments: list[dict[str, Any]]
 
 
 class DeleteUserResponse(TypedDict, total=False):
@@ -866,32 +833,32 @@ class DeleteUserResponse(TypedDict, total=False):
 
     username: str
     name: str
-    user_id: str
+    userId: str
     kind: Literal["TenantUser", "CustomerEmployee", "EndUser"]
-    credential_uuid: str
-    credential_id: NotRequired[str]
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    credentialUuid: str
+    credentialId: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     permissions: NotRequired[list[str]]
-    is_active: bool
-    is_service_account: bool
-    is_registered: bool
-    is_s_s_o_required: bool
-    permission_assignments: list[dict[str, Any]]
+    isActive: bool
+    isServiceAccount: bool
+    isRegistered: bool
+    isSSORequired: bool
+    permissionAssignments: list[dict[str, Any]]
 
 
 class ListUsersResponse(TypedDict, total=False):
     """listUsers response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListUsersQuery(TypedDict, total=False):
     """listUsers query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     kind: NotRequired[
         Literal["TenantUser", "CustomerEmployee", "EndUser"]
         | list[Literal["TenantUser", "CustomerEmployee", "EndUser"]]
@@ -903,8 +870,8 @@ class CreateUserRequest(TypedDict, total=False):
 
     email: str
     kind: Literal["CustomerEmployee", "EndUser"]
-    external_id: NotRequired[str]
-    is_s_s_o_required: NotRequired[bool]
+    externalId: NotRequired[str]
+    isSSORequired: NotRequired[bool]
     registration: NotRequired[Literal["Direct", "Delegated"]]
 
 
@@ -913,18 +880,18 @@ class CreateUserResponse(TypedDict, total=False):
 
     username: str
     name: str
-    user_id: str
+    userId: str
     kind: Literal["TenantUser", "CustomerEmployee", "EndUser"]
-    credential_uuid: str
-    credential_id: NotRequired[str]
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    credentialUuid: str
+    credentialId: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     permissions: NotRequired[list[str]]
-    is_active: bool
-    is_service_account: bool
-    is_registered: bool
-    is_s_s_o_required: bool
-    permission_assignments: list[dict[str, Any]]
+    isActive: bool
+    isServiceAccount: bool
+    isRegistered: bool
+    isSSORequired: bool
+    permissionAssignments: list[dict[str, Any]]
 
 
 class InviteTenantUserRequest(TypedDict, total=False):
@@ -944,14 +911,14 @@ class ListUserGroupsResponse(TypedDict, total=False):
     """listUserGroups response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListUserGroupsQuery(TypedDict, total=False):
     """listUserGroups query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateUserGroupRequest(TypedDict, total=False):
@@ -965,26 +932,26 @@ class CreateUserGroupResponse(TypedDict, total=False):
     """createUserGroup response."""
 
     id: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     name: str
     description: NotRequired[str]
-    member_count: int
-    date_created: str
-    date_updated: str
+    memberCount: int
+    dateCreated: str
+    dateUpdated: str
 
 
 class GetUserGroupResponse(TypedDict, total=False):
     """getUserGroup response."""
 
     id: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     name: str
     description: NotRequired[str]
-    member_count: int
-    date_created: str
-    date_updated: str
+    memberCount: int
+    dateCreated: str
+    dateUpdated: str
 
 
 class UpdateUserGroupRequest(TypedDict, total=False):
@@ -998,13 +965,13 @@ class UpdateUserGroupResponse(TypedDict, total=False):
     """updateUserGroup response."""
 
     id: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     name: str
     description: NotRequired[str]
-    member_count: int
-    date_created: str
-    date_updated: str
+    memberCount: int
+    dateCreated: str
+    dateUpdated: str
 
 
 class DeleteUserGroupResponse(TypedDict, total=False):
@@ -1017,20 +984,20 @@ class ListUserGroupMembersResponse(TypedDict, total=False):
     """listUserGroupMembers response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListUserGroupMembersQuery(TypedDict, total=False):
     """listUserGroupMembers query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class AddUserGroupMembersRequest(TypedDict, total=False):
     """addUserGroupMembers request body."""
 
-    user_ids: list[str]
+    userIds: list[str]
 
 
 class AddUserGroupMembersResponse(TypedDict, total=False):
@@ -1042,7 +1009,7 @@ class AddUserGroupMembersResponse(TypedDict, total=False):
 class RemoveUserGroupMembersRequest(TypedDict, total=False):
     """removeUserGroupMembers request body."""
 
-    user_ids: list[str]
+    userIds: list[str]
 
 
 class RemoveUserGroupMembersResponse(TypedDict, total=False):

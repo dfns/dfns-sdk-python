@@ -123,28 +123,6 @@ class WebhooksClient:
         )
         return cast(T.DeleteWebhookResponse, response)
 
-    def ping_webhook(self, webhook_id: str) -> T.PingWebhookResponse:
-        """
-        Ping Webhook.
-
-        This endpoint is meant for webhook setup and troubleshooting. Calling the endpoint will trigger a fake test event that will be pushed to the webhook URL. The fake event will not be saved and not appear in further requests to Webhook Events.
-
-        Args:
-            webhook_id: Path parameter.
-
-        Returns:
-            T.PingWebhookResponse: The API response.
-        """  # noqa: E501
-        response = self._http.request(
-            method="POST",
-            path="/webhooks/{webhookId}/ping",
-            path_params={"webhookId": webhook_id},
-            query_params=None,
-            body=None,
-            requires_signature=True,
-        )
-        return cast(T.PingWebhookResponse, response)
-
     def get_webhook_event(self, webhook_id: str, webhook_event_id: str) -> T.GetWebhookEventResponse:
         """
                 Get Webhook Event.
@@ -201,3 +179,25 @@ class WebhooksClient:
             requires_signature=False,
         )
         return cast(T.ListWebhookEventsResponse, response)
+
+    def ping_webhook(self, webhook_id: str) -> T.PingWebhookResponse:
+        """
+        Ping Webhook.
+
+        This endpoint is meant for webhook setup and troubleshooting. Calling the endpoint will trigger a fake test event that will be pushed to the webhook URL. The fake event will not be saved and not appear in further requests to Webhook Events.
+
+        Args:
+            webhook_id: Path parameter.
+
+        Returns:
+            T.PingWebhookResponse: The API response.
+        """  # noqa: E501
+        response = self._http.request(
+            method="POST",
+            path="/webhooks/{webhookId}/ping",
+            path_params={"webhookId": webhook_id},
+            query_params=None,
+            body=None,
+            requires_signature=True,
+        )
+        return cast(T.PingWebhookResponse, response)

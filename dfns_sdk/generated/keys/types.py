@@ -9,14 +9,14 @@ class ListKeysResponse(TypedDict, total=False):
     """listKeys response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListKeysQuery(TypedDict, total=False):
     """listKeys query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     owner: NotRequired[str]
 
 
@@ -26,11 +26,11 @@ class CreateKeyRequest(TypedDict, total=False):
     scheme: Literal["ECDSA", "EdDSA", "Schnorr"]
     curve: Literal["ed25519", "secp256k1", "stark"]
     name: NotRequired[str]
-    master_key: NotRequired[bool]
-    derive_from: NotRequired[dict[str, Any]]
-    store_id: NotRequired[str]
-    delegate_to: NotRequired[str]
-    delay_delegation: NotRequired[bool]
+    masterKey: NotRequired[bool]
+    deriveFrom: NotRequired[dict[str, Any]]
+    storeId: NotRequired[str]
+    delegateTo: NotRequired[str]
+    delayDelegation: NotRequired[bool]
 
 
 class CreateKeyResponse(TypedDict, total=False):
@@ -39,29 +39,29 @@ class CreateKeyResponse(TypedDict, total=False):
     id: str
     scheme: Literal["ECDSA", "EdDSA", "Schnorr"]
     curve: Literal["ed25519", "secp256k1", "stark"]
-    public_key: str
-    master_key: NotRequired[bool]
-    derived_from: NotRequired[dict[str, Any]]
+    publicKey: str
+    masterKey: NotRequired[bool]
+    derivedFrom: NotRequired[dict[str, Any]]
     name: NotRequired[str]
     status: Literal["Active", "Archived"]
     custodial: bool
-    date_created: str
+    dateCreated: str
     imported: NotRequired[bool]
     exported: NotRequired[bool]
-    date_exported: NotRequired[str]
-    date_deleted: NotRequired[str]
+    dateExported: NotRequired[str]
+    dateDeleted: NotRequired[str]
 
 
 class DelegateKeyRequest(TypedDict, total=False):
     """delegateKey request body."""
 
-    delegate_to: str
+    delegateTo: str
 
 
 class DelegateKeyResponse(TypedDict, total=False):
     """delegateKey response."""
 
-    key_id: str
+    keyId: str
     status: Literal["Delegated"]
 
 
@@ -71,17 +71,17 @@ class GetKeyResponse(TypedDict, total=False):
     id: str
     scheme: Literal["ECDSA", "EdDSA", "Schnorr"]
     curve: Literal["ed25519", "secp256k1", "stark"]
-    public_key: str
-    master_key: NotRequired[bool]
-    derived_from: NotRequired[dict[str, Any]]
+    publicKey: str
+    masterKey: NotRequired[bool]
+    derivedFrom: NotRequired[dict[str, Any]]
     name: NotRequired[str]
     status: Literal["Active", "Archived"]
     custodial: bool
-    date_created: str
+    dateCreated: str
     imported: NotRequired[bool]
     exported: NotRequired[bool]
-    date_exported: NotRequired[str]
-    date_deleted: NotRequired[str]
+    dateExported: NotRequired[str]
+    dateDeleted: NotRequired[str]
     wallets: list[dict[str, Any]]
     store: dict[str, Any]
 
@@ -98,17 +98,17 @@ class UpdateKeyResponse(TypedDict, total=False):
     id: str
     scheme: Literal["ECDSA", "EdDSA", "Schnorr"]
     curve: Literal["ed25519", "secp256k1", "stark"]
-    public_key: str
-    master_key: NotRequired[bool]
-    derived_from: NotRequired[dict[str, Any]]
+    publicKey: str
+    masterKey: NotRequired[bool]
+    derivedFrom: NotRequired[dict[str, Any]]
     name: NotRequired[str]
     status: Literal["Active", "Archived"]
     custodial: bool
-    date_created: str
+    dateCreated: str
     imported: NotRequired[bool]
     exported: NotRequired[bool]
-    date_exported: NotRequired[str]
-    date_deleted: NotRequired[str]
+    dateExported: NotRequired[str]
+    dateDeleted: NotRequired[str]
 
 
 class DeleteKeyResponse(TypedDict, total=False):
@@ -117,17 +117,17 @@ class DeleteKeyResponse(TypedDict, total=False):
     id: str
     scheme: Literal["ECDSA", "EdDSA", "Schnorr"]
     curve: Literal["ed25519", "secp256k1", "stark"]
-    public_key: str
-    master_key: NotRequired[bool]
-    derived_from: NotRequired[dict[str, Any]]
+    publicKey: str
+    masterKey: NotRequired[bool]
+    derivedFrom: NotRequired[dict[str, Any]]
     name: NotRequired[str]
     status: Literal["Active", "Archived"]
     custodial: bool
-    date_created: str
+    dateCreated: str
     imported: NotRequired[bool]
     exported: NotRequired[bool]
-    date_exported: NotRequired[str]
-    date_deleted: NotRequired[str]
+    dateExported: NotRequired[str]
+    dateDeleted: NotRequired[str]
 
 
 class DeriveKeyRequest(TypedDict, total=False):
@@ -146,47 +146,47 @@ class DeriveKeyResponse(TypedDict, total=False):
 class ExportKeyRequest(TypedDict, total=False):
     """exportKey request body."""
 
-    encryption_key: str
-    supported_schemes: list[dict[str, Any]]
+    encryptionKey: str
+    supportedSchemes: list[dict[str, Any]]
 
 
 class ExportKeyResponse(TypedDict, total=False):
     """exportKey response."""
 
-    public_key: str
+    publicKey: str
     protocol: Literal["CGGMP24", "FROST", "FROST_BITCOIN", "GLOW20_DH", "KU23"] | Literal["CGGMP21"]
     curve: Literal["ed25519", "secp256k1", "stark"]
-    min_signers: float
-    encrypted_key_shares: list[dict[str, Any]]
+    minSigners: float
+    encryptedKeyShares: list[dict[str, Any]]
 
 
 class ListSignaturesResponse(TypedDict, total=False):
     """listSignatures response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
-    key_id: str
+    nextPageToken: NotRequired[str]
+    keyId: str
 
 
 class ListSignaturesQuery(TypedDict, total=False):
     """listSignatures query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class GenerateSignatureResponse(TypedDict, total=False):
     """generateSignature response."""
 
     id: str
-    key_id: str
+    keyId: str
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Signed", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
     signature: NotRequired[dict[str, Any]]
     signatures: NotRequired[list[dict[str, Any]]]
-    signed_data: NotRequired[str]
+    signedData: NotRequired[str]
     network: NotRequired[
         Literal[
             "Algorand",
@@ -307,14 +307,14 @@ class GenerateSignatureResponse(TypedDict, total=False):
             "XrpLedgerTestnet",
         ]
     ]
-    tx_hash: NotRequired[str]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_signed: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateSigned: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -322,14 +322,14 @@ class GetSignatureResponse(TypedDict, total=False):
     """getSignature response."""
 
     id: str
-    key_id: str
+    keyId: str
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Signed", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
     signature: NotRequired[dict[str, Any]]
     signatures: NotRequired[list[dict[str, Any]]]
-    signed_data: NotRequired[str]
+    signedData: NotRequired[str]
     network: NotRequired[
         Literal[
             "Algorand",
@@ -450,14 +450,14 @@ class GetSignatureResponse(TypedDict, total=False):
             "XrpLedgerTestnet",
         ]
     ]
-    tx_hash: NotRequired[str]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_signed: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateSigned: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -467,9 +467,9 @@ class ImportKeyRequest(TypedDict, total=False):
     name: NotRequired[str]
     curve: Literal["ed25519", "secp256k1", "stark"]
     protocol: Literal["CGGMP24", "FROST", "FROST_BITCOIN", "GLOW20_DH", "KU23"] | Literal["CGGMP21"]
-    min_signers: int
-    encrypted_key_shares: list[dict[str, Any]]
-    master_key: NotRequired[bool]
+    minSigners: int
+    encryptedKeyShares: list[dict[str, Any]]
+    masterKey: NotRequired[bool]
 
 
 class ImportKeyResponse(TypedDict, total=False):
@@ -478,14 +478,14 @@ class ImportKeyResponse(TypedDict, total=False):
     id: str
     scheme: Literal["ECDSA", "EdDSA", "Schnorr"]
     curve: Literal["ed25519", "secp256k1", "stark"]
-    public_key: str
-    master_key: NotRequired[bool]
-    derived_from: NotRequired[dict[str, Any]]
+    publicKey: str
+    masterKey: NotRequired[bool]
+    derivedFrom: NotRequired[dict[str, Any]]
     name: NotRequired[str]
     status: Literal["Active", "Archived"]
     custodial: bool
-    date_created: str
+    dateCreated: str
     imported: NotRequired[bool]
     exported: NotRequired[bool]
-    date_exported: NotRequired[str]
-    date_deleted: NotRequired[str]
+    dateExported: NotRequired[str]
+    dateDeleted: NotRequired[str]

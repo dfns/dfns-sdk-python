@@ -9,15 +9,15 @@ class ListPayoutsResponse(TypedDict, total=False):
     """listPayouts response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListPayoutsQuery(TypedDict, total=False):
     """listPayouts query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
-    wallet_id: NotRequired[str]
+    paginationToken: NotRequired[str]
+    walletId: NotRequired[str]
     status: NotRequired[list[Literal["Processing", "Completed", "Failed", "Rejected", "Expired", "Canceled"]]]
     provider: NotRequired[list[Literal["Borderless", "CircleMint"]]]
 

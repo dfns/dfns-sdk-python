@@ -9,14 +9,14 @@ class ListWebhooksResponse(TypedDict, total=False):
     """listWebhooks response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListWebhooksQuery(TypedDict, total=False):
     """listWebhooks query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateWebhookRequest(TypedDict, total=False):
@@ -144,8 +144,8 @@ class CreateWebhookResponse(TypedDict, total=False):
     ]
     status: Literal["Enabled", "Disabled"]
     description: NotRequired[str]
-    date_created: str
-    date_updated: str
+    dateCreated: str
+    dateUpdated: str
     secret: str
 
 
@@ -211,8 +211,8 @@ class GetWebhookResponse(TypedDict, total=False):
     ]
     status: Literal["Enabled", "Disabled"]
     description: NotRequired[str]
-    date_created: str
-    date_updated: str
+    dateCreated: str
+    dateUpdated: str
 
 
 class UpdateWebhookRequest(TypedDict, total=False):
@@ -342,21 +342,14 @@ class UpdateWebhookResponse(TypedDict, total=False):
     ]
     status: Literal["Enabled", "Disabled"]
     description: NotRequired[str]
-    date_created: str
-    date_updated: str
+    dateCreated: str
+    dateUpdated: str
 
 
 class DeleteWebhookResponse(TypedDict, total=False):
     """deleteWebhook response."""
 
     deleted: Literal[True]
-
-
-class PingWebhookResponse(TypedDict, total=False):
-    """pingWebhook response."""
-
-    status: str
-    error: NotRequired[str]
 
 
 class GetWebhookEventResponse(TypedDict, total=False):
@@ -419,14 +412,14 @@ class GetWebhookEventResponse(TypedDict, total=False):
     data: dict[str, Any]
     status: str
     error: NotRequired[str]
-    timestamp_sent: int
+    timestampSent: int
 
 
 class ListWebhookEventsResponse(TypedDict, total=False):
     """listWebhookEvents response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListWebhookEventsQuery(TypedDict, total=False):
@@ -486,6 +479,13 @@ class ListWebhookEventsQuery(TypedDict, total=False):
             "swap.failed",
         ]
     ]
-    delivery_failed: NotRequired[Literal["true", "false"]]
+    deliveryFailed: NotRequired[Literal["true", "false"]]
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
+
+
+class PingWebhookResponse(TypedDict, total=False):
+    """pingWebhook response."""
+
+    status: str
+    error: NotRequired[str]

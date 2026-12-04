@@ -9,20 +9,20 @@ class ListStakesResponse(TypedDict, total=False):
     """listStakes response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListStakesQuery(TypedDict, total=False):
     """listStakes query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateStakeRequest(TypedDict, total=False):
     """createStake request body."""
 
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class CreateStakeResponse(TypedDict, total=False):
@@ -35,20 +35,20 @@ class ListStakeActionsResponse(TypedDict, total=False):
     """listStakeActions response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListStakeActionsQuery(TypedDict, total=False):
     """listStakeActions query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateStakeActionRequest(TypedDict, total=False):
     """createStakeAction request body."""
 
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class CreateStakeActionResponse(TypedDict, total=False):
@@ -67,7 +67,7 @@ class GetStakesQuery(TypedDict, total=False):
     """getStakes query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class GetStakeRewardsResponse(TypedDict, total=False):

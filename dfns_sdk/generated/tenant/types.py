@@ -8,13 +8,13 @@ from typing_extensions import NotRequired
 class AssignTenantPermissionRequest(TypedDict, total=False):
     """assignTenantPermission request body."""
 
-    identity_id: str
+    identityId: str
 
 
 class RevokeTenantPermissionRequest(TypedDict, total=False):
     """revokeTenantPermission request body."""
 
-    identity_id: str
+    identityId: str
 
 
 class GetTenantPermissionResponse(TypedDict, total=False):
@@ -24,46 +24,46 @@ class GetTenantPermissionResponse(TypedDict, total=False):
     name: str
     operations: list[str]
     status: Literal["Active"]
-    is_immutable: bool
-    is_archived: bool
-    date_created: str
-    date_updated: str
+    isImmutable: bool
+    isArchived: bool
+    dateCreated: str
+    dateUpdated: str
 
 
 class ListTenantPermissionsResponse(TypedDict, total=False):
     """listTenantPermissions response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListTenantPermissionsQuery(TypedDict, total=False):
     """listTenantPermissions query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class ListTenantUsersResponse(TypedDict, total=False):
     """listTenantUsers response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListTenantUsersQuery(TypedDict, total=False):
     """listTenantUsers query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateTenantUserRequest(TypedDict, total=False):
     """createTenantUser request body."""
 
     email: str
-    external_id: NotRequired[str]
-    is_s_s_o_required: NotRequired[bool]
+    externalId: NotRequired[str]
+    isSSORequired: NotRequired[bool]
 
 
 class CreateTenantUserResponse(TypedDict, total=False):
@@ -72,10 +72,10 @@ class CreateTenantUserResponse(TypedDict, total=False):
     id: str
     kind: Literal["TenantUser"]
     username: str
-    is_registered: bool
-    is_active: bool
-    is_s_s_o_required: bool
-    external_id: NotRequired[str]
+    isRegistered: bool
+    isActive: bool
+    isSSORequired: bool
+    externalId: NotRequired[str]
     permissions: list[dict[str, Any]]
     orgs: list[dict[str, Any]]
 
@@ -86,10 +86,10 @@ class GetTenantUserResponse(TypedDict, total=False):
     id: str
     kind: Literal["TenantUser"]
     username: str
-    is_registered: bool
-    is_active: bool
-    is_s_s_o_required: bool
-    external_id: NotRequired[str]
+    isRegistered: bool
+    isActive: bool
+    isSSORequired: bool
+    externalId: NotRequired[str]
     permissions: list[dict[str, Any]]
     orgs: list[dict[str, Any]]
 
@@ -97,7 +97,7 @@ class GetTenantUserResponse(TypedDict, total=False):
 class UpdateTenantUserRequest(TypedDict, total=False):
     """updateTenantUser request body."""
 
-    is_s_s_o_required: bool
+    isSSORequired: bool
 
 
 class UpdateTenantUserResponse(TypedDict, total=False):
@@ -116,14 +116,14 @@ class ListOrgsResponse(TypedDict, total=False):
     """listOrgs response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListOrgsQuery(TypedDict, total=False):
     """listOrgs query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     status: NotRequired[Literal["Active", "Suspended", "Archived"] | list[Literal["Active", "Suspended", "Archived"]]]
 
 
@@ -131,7 +131,7 @@ class CreateOrgRequest(TypedDict, total=False):
     """createOrg request body."""
 
     name: str
-    key_stores: list[dict[str, Any]]
+    keyStores: list[dict[str, Any]]
 
 
 class CreateOrgResponse(TypedDict, total=False):
@@ -144,14 +144,14 @@ class ListTenantUserGroupsResponse(TypedDict, total=False):
     """listTenantUserGroups response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListTenantUserGroupsQuery(TypedDict, total=False):
     """listTenantUserGroups query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class CreateTenantUserGroupRequest(TypedDict, total=False):
@@ -165,26 +165,26 @@ class CreateTenantUserGroupResponse(TypedDict, total=False):
     """createTenantUserGroup response."""
 
     id: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     name: str
     description: NotRequired[str]
-    member_count: int
-    date_created: str
-    date_updated: str
+    memberCount: int
+    dateCreated: str
+    dateUpdated: str
 
 
 class GetTenantUserGroupResponse(TypedDict, total=False):
     """getTenantUserGroup response."""
 
     id: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     name: str
     description: NotRequired[str]
-    member_count: int
-    date_created: str
-    date_updated: str
+    memberCount: int
+    dateCreated: str
+    dateUpdated: str
 
 
 class UpdateTenantUserGroupRequest(TypedDict, total=False):
@@ -198,13 +198,13 @@ class UpdateTenantUserGroupResponse(TypedDict, total=False):
     """updateTenantUserGroup response."""
 
     id: str
-    org_id: NotRequired[str]
-    tenant_id: NotRequired[str]
+    orgId: NotRequired[str]
+    tenantId: NotRequired[str]
     name: str
     description: NotRequired[str]
-    member_count: int
-    date_created: str
-    date_updated: str
+    memberCount: int
+    dateCreated: str
+    dateUpdated: str
 
 
 class DeleteTenantUserGroupResponse(TypedDict, total=False):
@@ -217,20 +217,20 @@ class ListTenantUserGroupMembersResponse(TypedDict, total=False):
     """listTenantUserGroupMembers response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListTenantUserGroupMembersQuery(TypedDict, total=False):
     """listTenantUserGroupMembers query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class AddTenantUserGroupMembersRequest(TypedDict, total=False):
     """addTenantUserGroupMembers request body."""
 
-    user_ids: list[str]
+    userIds: list[str]
 
 
 class AddTenantUserGroupMembersResponse(TypedDict, total=False):
@@ -242,7 +242,7 @@ class AddTenantUserGroupMembersResponse(TypedDict, total=False):
 class RemoveTenantUserGroupMembersRequest(TypedDict, total=False):
     """removeTenantUserGroupMembers request body."""
 
-    user_ids: list[str]
+    userIds: list[str]
 
 
 class RemoveTenantUserGroupMembersResponse(TypedDict, total=False):

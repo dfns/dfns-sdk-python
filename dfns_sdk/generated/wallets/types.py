@@ -9,7 +9,7 @@ class AbortTransactionResponse(TypedDict, total=False):
     """abortTransaction response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -129,19 +129,19 @@ class AbortTransactionResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -149,7 +149,7 @@ class AbortTransferResponse(TypedDict, total=False):
     """abortTransfer response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -269,21 +269,21 @@ class AbortTransferResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     metadata: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    approval_id: NotRequired[str]
-    external_id: NotRequired[str]
-    fee_sponsor_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    approvalId: NotRequired[str]
+    externalId: NotRequired[str]
+    feeSponsorId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -291,7 +291,7 @@ class ActivateWalletResponse(TypedDict, total=False):
     """activateWallet response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -411,34 +411,52 @@ class ActivateWalletResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
+
+
+class BatchGetWalletAssetsRequest(TypedDict, total=False):
+    """batchGetWalletAssets request body."""
+
+    walletIds: NotRequired[list[str]]
+    assets: NotRequired[Literal["native", "verified", "all"]]
+    tokens: NotRequired[list[dict[str, Any]]]
+    includeTotals: NotRequired[bool]
+    paginationToken: NotRequired[str]
+
+
+class BatchGetWalletAssetsResponse(TypedDict, total=False):
+    """batchGetWalletAssets response."""
+
+    items: list[dict[str, Any]]
+    totals: NotRequired[list[dict[str, Any]]]
+    nextPageToken: NotRequired[str]
 
 
 class ListBulkWalletJobsResponse(TypedDict, total=False):
     """listBulkWalletJobs response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListBulkWalletJobsQuery(TypedDict, total=False):
     """listBulkWalletJobs query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     status: NotRequired[Literal["Pending", "InProgress", "Completed", "PartiallyCompleted", "Failed"]]
 
 
@@ -502,7 +520,7 @@ class BulkCreateWalletsRequest(TypedDict, total=False):
     count: int
     name: str
     tags: NotRequired[list[str]]
-    keystore_id: NotRequired[str]
+    keystoreId: NotRequired[str]
 
 
 class BulkCreateWalletsResponse(TypedDict, total=False):
@@ -516,7 +534,7 @@ class GetBulkWalletJobResponse(TypedDict, total=False):
     """getBulkWalletJob response."""
 
     id: str
-    org_id: str
+    orgId: str
     status: Literal["Pending", "InProgress", "Completed", "PartiallyCompleted", "Failed"]
     networks: list[
         Literal[
@@ -638,54 +656,54 @@ class GetBulkWalletJobResponse(TypedDict, total=False):
             "XrpLedgerTestnet",
         ]
     ]
-    name_prefix: str
+    namePrefix: str
     tags: list[str]
-    total_count: int
-    completed_count: int
-    keystore_id: str
-    master_key_id: NotRequired[str]
+    totalCount: int
+    completedCount: int
+    keystoreId: str
+    masterKeyId: NotRequired[str]
     reason: NotRequired[str]
-    next_retry_date: NotRequired[str]
-    next_retry_attempt: NotRequired[int]
-    date_created: str
-    date_updated: str
-    date_completed: NotRequired[str]
+    nextRetryDate: NotRequired[str]
+    nextRetryAttempt: NotRequired[int]
+    dateCreated: str
+    dateUpdated: str
+    dateCompleted: NotRequired[str]
 
 
 class ListBulkWalletJobWalletsResponse(TypedDict, total=False):
     """listBulkWalletJobWallets response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListBulkWalletJobWalletsQuery(TypedDict, total=False):
     """listBulkWalletJobWallets query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class ListTransactionsResponse(TypedDict, total=False):
     """listTransactions response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
-    wallet_id: str
+    nextPageToken: NotRequired[str]
+    walletId: str
 
 
 class ListTransactionsQuery(TypedDict, total=False):
     """listTransactions query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class SignAndBroadcastTransactionResponse(TypedDict, total=False):
     """signAndBroadcastTransaction response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -805,19 +823,19 @@ class SignAndBroadcastTransactionResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -825,7 +843,7 @@ class CancelTransactionResponse(TypedDict, total=False):
     """cancelTransaction response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -945,19 +963,19 @@ class CancelTransactionResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -965,7 +983,7 @@ class CancelTransferResponse(TypedDict, total=False):
     """cancelTransfer response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -1085,26 +1103,26 @@ class CancelTransferResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
 class CantonLedgerApiProxyRequest(TypedDict, total=False):
     """cantonLedgerApiProxy request body."""
 
-    request_method: Literal["GET", "POST"]
+    requestMethod: Literal["GET", "POST"]
     resource: str
     body: NotRequired[dict[str, Any]]
 
@@ -1113,7 +1131,7 @@ class SpeedUpTransactionResponse(TypedDict, total=False):
     """speedUpTransaction response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -1233,19 +1251,19 @@ class SpeedUpTransactionResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -1253,7 +1271,7 @@ class SpeedUpTransferResponse(TypedDict, total=False):
     """speedUpTransfer response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -1373,19 +1391,19 @@ class SpeedUpTransferResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -1393,17 +1411,17 @@ class ListWalletsResponse(TypedDict, total=False):
     """listWallets response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListWalletsQuery(TypedDict, total=False):
     """listWallets query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     owner: NotRequired[str]
-    owner_id: NotRequired[str]
-    owner_username: NotRequired[str]
+    ownerId: NotRequired[str]
+    ownerUsername: NotRequired[str]
 
 
 class CreateWalletRequest(TypedDict, total=False):
@@ -1528,10 +1546,10 @@ class CreateWalletRequest(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     name: NotRequired[str]
-    signing_key: NotRequired[dict[str, Any]]
-    delegate_to: NotRequired[str]
-    delay_delegation: NotRequired[bool]
-    external_id: NotRequired[str]
+    signingKey: NotRequired[dict[str, Any]]
+    delegateTo: NotRequired[str]
+    delayDelegation: NotRequired[bool]
+    externalId: NotRequired[str]
     tags: NotRequired[list[str]]
 
 
@@ -1658,24 +1676,24 @@ class CreateWalletResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     address: NotRequired[str]
-    signing_key: dict[str, Any]
+    signingKey: dict[str, Any]
     status: Literal["Active", "Inactive", "Archived"]
-    date_created: str
-    date_deleted: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
     name: NotRequired[str]
     custodial: bool
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     tags: list[str]
-    validator_id: NotRequired[str]
-    network_info: NotRequired[dict[str, Any]]
-    vault_id: NotRequired[str]
+    validatorId: NotRequired[str]
+    networkInfo: NotRequired[dict[str, Any]]
+    vaultId: NotRequired[str]
 
 
 class GetTransactionResponse(TypedDict, total=False):
     """getTransaction response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -1795,19 +1813,19 @@ class GetTransactionResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    approval_id: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    external_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    approvalId: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    externalId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -1815,7 +1833,7 @@ class GetTransferResponse(TypedDict, total=False):
     """getTransfer response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -1935,21 +1953,21 @@ class GetTransferResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     metadata: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    approval_id: NotRequired[str]
-    external_id: NotRequired[str]
-    fee_sponsor_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    approvalId: NotRequired[str]
+    externalId: NotRequired[str]
+    feeSponsorId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -2076,24 +2094,24 @@ class GetWalletResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     address: NotRequired[str]
-    signing_key: dict[str, Any]
+    signingKey: dict[str, Any]
     status: Literal["Active", "Inactive", "Archived"]
-    date_created: str
-    date_deleted: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
     name: NotRequired[str]
     custodial: bool
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     tags: list[str]
-    validator_id: NotRequired[str]
-    network_info: NotRequired[dict[str, Any]]
-    vault_id: NotRequired[str]
+    validatorId: NotRequired[str]
+    networkInfo: NotRequired[dict[str, Any]]
+    vaultId: NotRequired[str]
 
 
 class UpdateWalletRequest(TypedDict, total=False):
     """updateWallet request body."""
 
     name: NotRequired[Any]
-    external_id: NotRequired[Any]
+    externalId: NotRequired[Any]
 
 
 class UpdateWalletResponse(TypedDict, total=False):
@@ -2219,23 +2237,23 @@ class UpdateWalletResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     address: NotRequired[str]
-    signing_key: dict[str, Any]
+    signingKey: dict[str, Any]
     status: Literal["Active", "Inactive", "Archived"]
-    date_created: str
-    date_deleted: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
     name: NotRequired[str]
     custodial: bool
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     tags: list[str]
-    validator_id: NotRequired[str]
-    network_info: NotRequired[dict[str, Any]]
-    vault_id: NotRequired[str]
+    validatorId: NotRequired[str]
+    networkInfo: NotRequired[dict[str, Any]]
+    vaultId: NotRequired[str]
 
 
 class GetWalletAssetsResponse(TypedDict, total=False):
     """getWalletAssets response."""
 
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -2355,21 +2373,21 @@ class GetWalletAssetsResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     assets: list[dict[str, Any]]
-    net_worth: NotRequired[dict[str, Any]]
+    netWorth: NotRequired[dict[str, Any]]
 
 
 class GetWalletAssetsQuery(TypedDict, total=False):
     """getWalletAssets query parameters."""
 
-    net_worth: NotRequired[Literal["true"]]
+    netWorth: NotRequired[Literal["true"]]
 
 
 class GetWalletHistoryResponse(TypedDict, total=False):
     """getWalletHistory response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
-    wallet_id: str
+    nextPageToken: NotRequired[str]
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -2494,7 +2512,7 @@ class GetWalletHistoryQuery(TypedDict, total=False):
     """getWalletHistory query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     direction: NotRequired[Literal["In", "Out"]]
     kind: NotRequired[
         Literal[
@@ -2534,7 +2552,7 @@ class GetWalletHistoryQuery(TypedDict, total=False):
 class GetWalletNftsResponse(TypedDict, total=False):
     """getWalletNfts response."""
 
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -2662,8 +2680,8 @@ class ImportWalletRequest(TypedDict, total=False):
     name: NotRequired[str]
     curve: Literal["ed25519", "secp256k1", "stark"]
     protocol: Literal["CGGMP24", "FROST", "FROST_BITCOIN", "GLOW20_DH", "KU23"] | Literal["CGGMP21"]
-    min_signers: int
-    encrypted_key_shares: list[dict[str, Any]]
+    minSigners: int
+    encryptedKeyShares: list[dict[str, Any]]
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -2782,7 +2800,7 @@ class ImportWalletRequest(TypedDict, total=False):
         "XrpLedger",
         "XrpLedgerTestnet",
     ]
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 class ImportWalletResponse(TypedDict, total=False):
@@ -2908,39 +2926,39 @@ class ImportWalletResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     address: NotRequired[str]
-    signing_key: dict[str, Any]
+    signingKey: dict[str, Any]
     status: Literal["Active", "Inactive", "Archived"]
-    date_created: str
-    date_deleted: NotRequired[str]
+    dateCreated: str
+    dateDeleted: NotRequired[str]
     name: NotRequired[str]
     custodial: bool
-    external_id: NotRequired[str]
+    externalId: NotRequired[str]
     tags: list[str]
-    validator_id: NotRequired[str]
-    network_info: NotRequired[dict[str, Any]]
-    vault_id: NotRequired[str]
+    validatorId: NotRequired[str]
+    networkInfo: NotRequired[dict[str, Any]]
+    vaultId: NotRequired[str]
 
 
 class ListTransfersResponse(TypedDict, total=False):
     """listTransfers response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
-    wallet_id: str
+    nextPageToken: NotRequired[str]
+    walletId: str
 
 
 class ListTransfersQuery(TypedDict, total=False):
     """listTransfers query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
 class TransferAssetResponse(TypedDict, total=False):
     """transferAsset response."""
 
     id: str
-    wallet_id: str
+    walletId: str
     network: Literal[
         "Algorand",
         "AlgorandTestnet",
@@ -3060,21 +3078,21 @@ class TransferAssetResponse(TypedDict, total=False):
         "XrpLedgerTestnet",
     ]
     requester: dict[str, Any]
-    request_body: dict[str, Any]
+    requestBody: dict[str, Any]
     metadata: dict[str, Any]
     status: Literal["Pending", "Executing", "Broadcasted", "Confirmed", "Failed", "Rejected"]
     reason: NotRequired[str]
-    debug_trace: NotRequired[dict[str, Any]]
-    tx_hash: NotRequired[str]
+    debugTrace: NotRequired[dict[str, Any]]
+    txHash: NotRequired[str]
     fee: NotRequired[str]
-    date_requested: str
-    date_policy_resolved: NotRequired[str]
-    date_broadcasted: NotRequired[str]
-    date_confirmed: NotRequired[str]
-    approval_id: NotRequired[str]
-    external_id: NotRequired[str]
-    fee_sponsor_id: NotRequired[str]
-    replacement_id: NotRequired[str]
+    dateRequested: str
+    datePolicyResolved: NotRequired[str]
+    dateBroadcasted: NotRequired[str]
+    dateConfirmed: NotRequired[str]
+    approvalId: NotRequired[str]
+    externalId: NotRequired[str]
+    feeSponsorId: NotRequired[str]
+    replacementId: NotRequired[str]
     details: NotRequired[dict[str, Any]]
 
 
@@ -3084,8 +3102,8 @@ class SearchWalletsRequest(TypedDict, total=False):
     q: NotRequired[str]
     sort: NotRequired[dict[str, Any]]
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
-    include_assets: NotRequired[Literal["native", "verified"]]
+    paginationToken: NotRequired[str]
+    includeAssets: NotRequired[Literal["native", "verified"]]
     matching: NotRequired[Literal["precise", "broad"]]
     filters: NotRequired[dict[str, Any]]
 
@@ -3094,7 +3112,7 @@ class SearchWalletsResponse(TypedDict, total=False):
     """searchWallets response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
     partial: NotRequired[Literal["capped"]]
 
 
@@ -3122,516 +3140,527 @@ class UntagWalletResponse(TypedDict, total=False):
     pass
 
 
-class GetOfferResponse(TypedDict, total=False):
-    """getOffer response."""
-
-    id: str
-    org_id: str
-    wallet_id: str
-    network: Literal[
-        "Algorand",
-        "AlgorandTestnet",
-        "Aptos",
-        "AptosTestnet",
-        "ArbitrumOne",
-        "ArbitrumSepolia",
-        "Arc",
-        "ArcTestnet",
-        "Areum",
-        "AvalancheC",
-        "AvalancheCFuji",
-        "Base",
-        "BaseSepolia",
-        "Berachain",
-        "BerachainBepolia",
-        "Bitcoin",
-        "BitcoinSignet",
-        "BitcoinTestnet4",
-        "BitcoinCash",
-        "Bob",
-        "BobSepolia",
-        "Bsc",
-        "BscTestnet",
-        "Canton",
-        "CantonTestnet",
-        "Cardano",
-        "CardanoPreprod",
-        "Concordium",
-        "ConcordiumTestnet",
-        "Celo",
-        "CeloSepolia",
-        "Codex",
-        "CodexSepolia",
-        "CosmosHub4",
-        "CosmosIcsTestnet",
-        "Dogecoin",
-        "DogecoinTestnet",
-        "Ethereum",
-        "EthereumClassic",
-        "EthereumClassicMordor",
-        "EthereumSepolia",
-        "EthereumHoodi",
-        "FlareC",
-        "FlareCCoston2",
-        "FlowEvm",
-        "FlowEvmTestnet",
-        "Hedera",
-        "HederaTestnet",
-        "HyperEvm",
-        "HyperEvmTestnet",
-        "Ink",
-        "InkSepolia",
-        "InternetComputer",
-        "Ion",
-        "IonTestnet",
-        "Iota",
-        "IotaTestnet",
-        "Kusama",
-        "KusamaAssetHub",
-        "Litecoin",
-        "LitecoinTestnet",
-        "Monad",
-        "MonadTestnet",
-        "Movement",
-        "MovementTestnet",
-        "Near",
-        "NearTestnet",
-        "Optimism",
-        "OptimismSepolia",
-        "Origyn",
-        "Plasma",
-        "PlasmaTestnet",
-        "Plume",
-        "PlumeSepolia",
-        "Paseo",
-        "PaseoAssetHub",
-        "Polkadot",
-        "PolkadotAssetHub",
-        "Polygon",
-        "PolygonAmoy",
-        "Polymesh",
-        "PolymeshTestnet",
-        "Rayls",
-        "RaylsTestnet",
-        "Robinhood",
-        "RobinhoodSepolia",
-        "SeiAtlantic2",
-        "SeiPacific1",
-        "Solana",
-        "SolanaDevnet",
-        "Sonic",
-        "SonicTestnet",
-        "Starknet",
-        "StarknetSepolia",
-        "Stellar",
-        "StellarTestnet",
-        "Sui",
-        "SuiTestnet",
-        "Tezos",
-        "TezosShadownet",
-        "Tempo",
-        "TempoModerato",
-        "Tsc",
-        "TscTestnet1",
-        "Ton",
-        "TonTestnet",
-        "Tron",
-        "TronNile",
-        "Westend",
-        "WestendAssetHub",
-        "Xdc",
-        "XdcApothem",
-        "XLayer",
-        "XLayerSepolia",
-        "XrpLedger",
-        "XrpLedgerTestnet",
-    ]
-    kind: Literal[
-        "Native",
-        "Aip21",
-        "Asa",
-        "Coin",
-        "Cip56",
-        "Erc20",
-        "Erc721",
-        "Erc7984",
-        "Asset",
-        "Hip17",
-        "Hts",
-        "Sep41",
-        "Spl",
-        "Spl2022",
-        "Snip2",
-        "Snip3",
-        "Tep74",
-        "Trc10",
-        "Trc20",
-        "Trc721",
-        "Cis7",
-        "Cis2",
-        "Iou",
-        "Xls33",
-    ]
-    metadata: dict[str, Any]
-    tx_hash: str
-    status: Literal["Pending", "Accepted", "Rejected", "Withdrawn", "Expired"]
-    from_: str
-    to: str
-    value: str
-    timestamp: str
-    expires_at: NotRequired[str]
-    memo: NotRequired[str]
-    settlement_transaction_id: NotRequired[str]
-    date_settled: NotRequired[str]
+# getOffer response.
+GetOfferResponse = TypedDict(
+    "GetOfferResponse",
+    {
+        "id": str,
+        "orgId": str,
+        "walletId": str,
+        "network": Literal[
+            "Algorand",
+            "AlgorandTestnet",
+            "Aptos",
+            "AptosTestnet",
+            "ArbitrumOne",
+            "ArbitrumSepolia",
+            "Arc",
+            "ArcTestnet",
+            "Areum",
+            "AvalancheC",
+            "AvalancheCFuji",
+            "Base",
+            "BaseSepolia",
+            "Berachain",
+            "BerachainBepolia",
+            "Bitcoin",
+            "BitcoinSignet",
+            "BitcoinTestnet4",
+            "BitcoinCash",
+            "Bob",
+            "BobSepolia",
+            "Bsc",
+            "BscTestnet",
+            "Canton",
+            "CantonTestnet",
+            "Cardano",
+            "CardanoPreprod",
+            "Concordium",
+            "ConcordiumTestnet",
+            "Celo",
+            "CeloSepolia",
+            "Codex",
+            "CodexSepolia",
+            "CosmosHub4",
+            "CosmosIcsTestnet",
+            "Dogecoin",
+            "DogecoinTestnet",
+            "Ethereum",
+            "EthereumClassic",
+            "EthereumClassicMordor",
+            "EthereumSepolia",
+            "EthereumHoodi",
+            "FlareC",
+            "FlareCCoston2",
+            "FlowEvm",
+            "FlowEvmTestnet",
+            "Hedera",
+            "HederaTestnet",
+            "HyperEvm",
+            "HyperEvmTestnet",
+            "Ink",
+            "InkSepolia",
+            "InternetComputer",
+            "Ion",
+            "IonTestnet",
+            "Iota",
+            "IotaTestnet",
+            "Kusama",
+            "KusamaAssetHub",
+            "Litecoin",
+            "LitecoinTestnet",
+            "Monad",
+            "MonadTestnet",
+            "Movement",
+            "MovementTestnet",
+            "Near",
+            "NearTestnet",
+            "Optimism",
+            "OptimismSepolia",
+            "Origyn",
+            "Plasma",
+            "PlasmaTestnet",
+            "Plume",
+            "PlumeSepolia",
+            "Paseo",
+            "PaseoAssetHub",
+            "Polkadot",
+            "PolkadotAssetHub",
+            "Polygon",
+            "PolygonAmoy",
+            "Polymesh",
+            "PolymeshTestnet",
+            "Rayls",
+            "RaylsTestnet",
+            "Robinhood",
+            "RobinhoodSepolia",
+            "SeiAtlantic2",
+            "SeiPacific1",
+            "Solana",
+            "SolanaDevnet",
+            "Sonic",
+            "SonicTestnet",
+            "Starknet",
+            "StarknetSepolia",
+            "Stellar",
+            "StellarTestnet",
+            "Sui",
+            "SuiTestnet",
+            "Tezos",
+            "TezosShadownet",
+            "Tempo",
+            "TempoModerato",
+            "Tsc",
+            "TscTestnet1",
+            "Ton",
+            "TonTestnet",
+            "Tron",
+            "TronNile",
+            "Westend",
+            "WestendAssetHub",
+            "Xdc",
+            "XdcApothem",
+            "XLayer",
+            "XLayerSepolia",
+            "XrpLedger",
+            "XrpLedgerTestnet",
+        ],
+        "kind": Literal[
+            "Native",
+            "Aip21",
+            "Asa",
+            "Coin",
+            "Cip56",
+            "Erc20",
+            "Erc721",
+            "Erc7984",
+            "Asset",
+            "Hip17",
+            "Hts",
+            "Sep41",
+            "Spl",
+            "Spl2022",
+            "Snip2",
+            "Snip3",
+            "Tep74",
+            "Trc10",
+            "Trc20",
+            "Trc721",
+            "Cis7",
+            "Cis2",
+            "Iou",
+            "Xls33",
+        ],
+        "metadata": dict[str, Any],
+        "txHash": str,
+        "status": Literal["Pending", "Accepted", "Rejected", "Withdrawn", "Expired"],
+        "from": str,
+        "to": str,
+        "value": str,
+        "timestamp": str,
+        "expiresAt": NotRequired[str],
+        "memo": NotRequired[str],
+        "settlementTransactionId": NotRequired[str],
+        "dateSettled": NotRequired[str],
+    },
+    total=False,
+)
 
 
 class ListOffersResponse(TypedDict, total=False):
     """listOffers response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListOffersQuery(TypedDict, total=False):
     """listOffers query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
 
 
-class AcceptOfferResponse(TypedDict, total=False):
-    """acceptOffer response."""
+# acceptOffer response.
+AcceptOfferResponse = TypedDict(
+    "AcceptOfferResponse",
+    {
+        "id": str,
+        "orgId": str,
+        "walletId": str,
+        "network": Literal[
+            "Algorand",
+            "AlgorandTestnet",
+            "Aptos",
+            "AptosTestnet",
+            "ArbitrumOne",
+            "ArbitrumSepolia",
+            "Arc",
+            "ArcTestnet",
+            "Areum",
+            "AvalancheC",
+            "AvalancheCFuji",
+            "Base",
+            "BaseSepolia",
+            "Berachain",
+            "BerachainBepolia",
+            "Bitcoin",
+            "BitcoinSignet",
+            "BitcoinTestnet4",
+            "BitcoinCash",
+            "Bob",
+            "BobSepolia",
+            "Bsc",
+            "BscTestnet",
+            "Canton",
+            "CantonTestnet",
+            "Cardano",
+            "CardanoPreprod",
+            "Concordium",
+            "ConcordiumTestnet",
+            "Celo",
+            "CeloSepolia",
+            "Codex",
+            "CodexSepolia",
+            "CosmosHub4",
+            "CosmosIcsTestnet",
+            "Dogecoin",
+            "DogecoinTestnet",
+            "Ethereum",
+            "EthereumClassic",
+            "EthereumClassicMordor",
+            "EthereumSepolia",
+            "EthereumHoodi",
+            "FlareC",
+            "FlareCCoston2",
+            "FlowEvm",
+            "FlowEvmTestnet",
+            "Hedera",
+            "HederaTestnet",
+            "HyperEvm",
+            "HyperEvmTestnet",
+            "Ink",
+            "InkSepolia",
+            "InternetComputer",
+            "Ion",
+            "IonTestnet",
+            "Iota",
+            "IotaTestnet",
+            "Kusama",
+            "KusamaAssetHub",
+            "Litecoin",
+            "LitecoinTestnet",
+            "Monad",
+            "MonadTestnet",
+            "Movement",
+            "MovementTestnet",
+            "Near",
+            "NearTestnet",
+            "Optimism",
+            "OptimismSepolia",
+            "Origyn",
+            "Plasma",
+            "PlasmaTestnet",
+            "Plume",
+            "PlumeSepolia",
+            "Paseo",
+            "PaseoAssetHub",
+            "Polkadot",
+            "PolkadotAssetHub",
+            "Polygon",
+            "PolygonAmoy",
+            "Polymesh",
+            "PolymeshTestnet",
+            "Rayls",
+            "RaylsTestnet",
+            "Robinhood",
+            "RobinhoodSepolia",
+            "SeiAtlantic2",
+            "SeiPacific1",
+            "Solana",
+            "SolanaDevnet",
+            "Sonic",
+            "SonicTestnet",
+            "Starknet",
+            "StarknetSepolia",
+            "Stellar",
+            "StellarTestnet",
+            "Sui",
+            "SuiTestnet",
+            "Tezos",
+            "TezosShadownet",
+            "Tempo",
+            "TempoModerato",
+            "Tsc",
+            "TscTestnet1",
+            "Ton",
+            "TonTestnet",
+            "Tron",
+            "TronNile",
+            "Westend",
+            "WestendAssetHub",
+            "Xdc",
+            "XdcApothem",
+            "XLayer",
+            "XLayerSepolia",
+            "XrpLedger",
+            "XrpLedgerTestnet",
+        ],
+        "kind": Literal[
+            "Native",
+            "Aip21",
+            "Asa",
+            "Coin",
+            "Cip56",
+            "Erc20",
+            "Erc721",
+            "Erc7984",
+            "Asset",
+            "Hip17",
+            "Hts",
+            "Sep41",
+            "Spl",
+            "Spl2022",
+            "Snip2",
+            "Snip3",
+            "Tep74",
+            "Trc10",
+            "Trc20",
+            "Trc721",
+            "Cis7",
+            "Cis2",
+            "Iou",
+            "Xls33",
+        ],
+        "metadata": dict[str, Any],
+        "txHash": str,
+        "status": Literal["Pending", "Accepted", "Rejected", "Withdrawn", "Expired"],
+        "from": str,
+        "to": str,
+        "value": str,
+        "timestamp": str,
+        "expiresAt": NotRequired[str],
+        "memo": NotRequired[str],
+        "settlementTransactionId": NotRequired[str],
+        "dateSettled": NotRequired[str],
+    },
+    total=False,
+)
 
-    id: str
-    org_id: str
-    wallet_id: str
-    network: Literal[
-        "Algorand",
-        "AlgorandTestnet",
-        "Aptos",
-        "AptosTestnet",
-        "ArbitrumOne",
-        "ArbitrumSepolia",
-        "Arc",
-        "ArcTestnet",
-        "Areum",
-        "AvalancheC",
-        "AvalancheCFuji",
-        "Base",
-        "BaseSepolia",
-        "Berachain",
-        "BerachainBepolia",
-        "Bitcoin",
-        "BitcoinSignet",
-        "BitcoinTestnet4",
-        "BitcoinCash",
-        "Bob",
-        "BobSepolia",
-        "Bsc",
-        "BscTestnet",
-        "Canton",
-        "CantonTestnet",
-        "Cardano",
-        "CardanoPreprod",
-        "Concordium",
-        "ConcordiumTestnet",
-        "Celo",
-        "CeloSepolia",
-        "Codex",
-        "CodexSepolia",
-        "CosmosHub4",
-        "CosmosIcsTestnet",
-        "Dogecoin",
-        "DogecoinTestnet",
-        "Ethereum",
-        "EthereumClassic",
-        "EthereumClassicMordor",
-        "EthereumSepolia",
-        "EthereumHoodi",
-        "FlareC",
-        "FlareCCoston2",
-        "FlowEvm",
-        "FlowEvmTestnet",
-        "Hedera",
-        "HederaTestnet",
-        "HyperEvm",
-        "HyperEvmTestnet",
-        "Ink",
-        "InkSepolia",
-        "InternetComputer",
-        "Ion",
-        "IonTestnet",
-        "Iota",
-        "IotaTestnet",
-        "Kusama",
-        "KusamaAssetHub",
-        "Litecoin",
-        "LitecoinTestnet",
-        "Monad",
-        "MonadTestnet",
-        "Movement",
-        "MovementTestnet",
-        "Near",
-        "NearTestnet",
-        "Optimism",
-        "OptimismSepolia",
-        "Origyn",
-        "Plasma",
-        "PlasmaTestnet",
-        "Plume",
-        "PlumeSepolia",
-        "Paseo",
-        "PaseoAssetHub",
-        "Polkadot",
-        "PolkadotAssetHub",
-        "Polygon",
-        "PolygonAmoy",
-        "Polymesh",
-        "PolymeshTestnet",
-        "Rayls",
-        "RaylsTestnet",
-        "Robinhood",
-        "RobinhoodSepolia",
-        "SeiAtlantic2",
-        "SeiPacific1",
-        "Solana",
-        "SolanaDevnet",
-        "Sonic",
-        "SonicTestnet",
-        "Starknet",
-        "StarknetSepolia",
-        "Stellar",
-        "StellarTestnet",
-        "Sui",
-        "SuiTestnet",
-        "Tezos",
-        "TezosShadownet",
-        "Tempo",
-        "TempoModerato",
-        "Tsc",
-        "TscTestnet1",
-        "Ton",
-        "TonTestnet",
-        "Tron",
-        "TronNile",
-        "Westend",
-        "WestendAssetHub",
-        "Xdc",
-        "XdcApothem",
-        "XLayer",
-        "XLayerSepolia",
-        "XrpLedger",
-        "XrpLedgerTestnet",
-    ]
-    kind: Literal[
-        "Native",
-        "Aip21",
-        "Asa",
-        "Coin",
-        "Cip56",
-        "Erc20",
-        "Erc721",
-        "Erc7984",
-        "Asset",
-        "Hip17",
-        "Hts",
-        "Sep41",
-        "Spl",
-        "Spl2022",
-        "Snip2",
-        "Snip3",
-        "Tep74",
-        "Trc10",
-        "Trc20",
-        "Trc721",
-        "Cis7",
-        "Cis2",
-        "Iou",
-        "Xls33",
-    ]
-    metadata: dict[str, Any]
-    tx_hash: str
-    status: Literal["Pending", "Accepted", "Rejected", "Withdrawn", "Expired"]
-    from_: str
-    to: str
-    value: str
-    timestamp: str
-    expires_at: NotRequired[str]
-    memo: NotRequired[str]
-    settlement_transaction_id: NotRequired[str]
-    date_settled: NotRequired[str]
-
-
-class RejectOfferResponse(TypedDict, total=False):
-    """rejectOffer response."""
-
-    id: str
-    org_id: str
-    wallet_id: str
-    network: Literal[
-        "Algorand",
-        "AlgorandTestnet",
-        "Aptos",
-        "AptosTestnet",
-        "ArbitrumOne",
-        "ArbitrumSepolia",
-        "Arc",
-        "ArcTestnet",
-        "Areum",
-        "AvalancheC",
-        "AvalancheCFuji",
-        "Base",
-        "BaseSepolia",
-        "Berachain",
-        "BerachainBepolia",
-        "Bitcoin",
-        "BitcoinSignet",
-        "BitcoinTestnet4",
-        "BitcoinCash",
-        "Bob",
-        "BobSepolia",
-        "Bsc",
-        "BscTestnet",
-        "Canton",
-        "CantonTestnet",
-        "Cardano",
-        "CardanoPreprod",
-        "Concordium",
-        "ConcordiumTestnet",
-        "Celo",
-        "CeloSepolia",
-        "Codex",
-        "CodexSepolia",
-        "CosmosHub4",
-        "CosmosIcsTestnet",
-        "Dogecoin",
-        "DogecoinTestnet",
-        "Ethereum",
-        "EthereumClassic",
-        "EthereumClassicMordor",
-        "EthereumSepolia",
-        "EthereumHoodi",
-        "FlareC",
-        "FlareCCoston2",
-        "FlowEvm",
-        "FlowEvmTestnet",
-        "Hedera",
-        "HederaTestnet",
-        "HyperEvm",
-        "HyperEvmTestnet",
-        "Ink",
-        "InkSepolia",
-        "InternetComputer",
-        "Ion",
-        "IonTestnet",
-        "Iota",
-        "IotaTestnet",
-        "Kusama",
-        "KusamaAssetHub",
-        "Litecoin",
-        "LitecoinTestnet",
-        "Monad",
-        "MonadTestnet",
-        "Movement",
-        "MovementTestnet",
-        "Near",
-        "NearTestnet",
-        "Optimism",
-        "OptimismSepolia",
-        "Origyn",
-        "Plasma",
-        "PlasmaTestnet",
-        "Plume",
-        "PlumeSepolia",
-        "Paseo",
-        "PaseoAssetHub",
-        "Polkadot",
-        "PolkadotAssetHub",
-        "Polygon",
-        "PolygonAmoy",
-        "Polymesh",
-        "PolymeshTestnet",
-        "Rayls",
-        "RaylsTestnet",
-        "Robinhood",
-        "RobinhoodSepolia",
-        "SeiAtlantic2",
-        "SeiPacific1",
-        "Solana",
-        "SolanaDevnet",
-        "Sonic",
-        "SonicTestnet",
-        "Starknet",
-        "StarknetSepolia",
-        "Stellar",
-        "StellarTestnet",
-        "Sui",
-        "SuiTestnet",
-        "Tezos",
-        "TezosShadownet",
-        "Tempo",
-        "TempoModerato",
-        "Tsc",
-        "TscTestnet1",
-        "Ton",
-        "TonTestnet",
-        "Tron",
-        "TronNile",
-        "Westend",
-        "WestendAssetHub",
-        "Xdc",
-        "XdcApothem",
-        "XLayer",
-        "XLayerSepolia",
-        "XrpLedger",
-        "XrpLedgerTestnet",
-    ]
-    kind: Literal[
-        "Native",
-        "Aip21",
-        "Asa",
-        "Coin",
-        "Cip56",
-        "Erc20",
-        "Erc721",
-        "Erc7984",
-        "Asset",
-        "Hip17",
-        "Hts",
-        "Sep41",
-        "Spl",
-        "Spl2022",
-        "Snip2",
-        "Snip3",
-        "Tep74",
-        "Trc10",
-        "Trc20",
-        "Trc721",
-        "Cis7",
-        "Cis2",
-        "Iou",
-        "Xls33",
-    ]
-    metadata: dict[str, Any]
-    tx_hash: str
-    status: Literal["Pending", "Accepted", "Rejected", "Withdrawn", "Expired"]
-    from_: str
-    to: str
-    value: str
-    timestamp: str
-    expires_at: NotRequired[str]
-    memo: NotRequired[str]
-    settlement_transaction_id: NotRequired[str]
-    date_settled: NotRequired[str]
+# rejectOffer response.
+RejectOfferResponse = TypedDict(
+    "RejectOfferResponse",
+    {
+        "id": str,
+        "orgId": str,
+        "walletId": str,
+        "network": Literal[
+            "Algorand",
+            "AlgorandTestnet",
+            "Aptos",
+            "AptosTestnet",
+            "ArbitrumOne",
+            "ArbitrumSepolia",
+            "Arc",
+            "ArcTestnet",
+            "Areum",
+            "AvalancheC",
+            "AvalancheCFuji",
+            "Base",
+            "BaseSepolia",
+            "Berachain",
+            "BerachainBepolia",
+            "Bitcoin",
+            "BitcoinSignet",
+            "BitcoinTestnet4",
+            "BitcoinCash",
+            "Bob",
+            "BobSepolia",
+            "Bsc",
+            "BscTestnet",
+            "Canton",
+            "CantonTestnet",
+            "Cardano",
+            "CardanoPreprod",
+            "Concordium",
+            "ConcordiumTestnet",
+            "Celo",
+            "CeloSepolia",
+            "Codex",
+            "CodexSepolia",
+            "CosmosHub4",
+            "CosmosIcsTestnet",
+            "Dogecoin",
+            "DogecoinTestnet",
+            "Ethereum",
+            "EthereumClassic",
+            "EthereumClassicMordor",
+            "EthereumSepolia",
+            "EthereumHoodi",
+            "FlareC",
+            "FlareCCoston2",
+            "FlowEvm",
+            "FlowEvmTestnet",
+            "Hedera",
+            "HederaTestnet",
+            "HyperEvm",
+            "HyperEvmTestnet",
+            "Ink",
+            "InkSepolia",
+            "InternetComputer",
+            "Ion",
+            "IonTestnet",
+            "Iota",
+            "IotaTestnet",
+            "Kusama",
+            "KusamaAssetHub",
+            "Litecoin",
+            "LitecoinTestnet",
+            "Monad",
+            "MonadTestnet",
+            "Movement",
+            "MovementTestnet",
+            "Near",
+            "NearTestnet",
+            "Optimism",
+            "OptimismSepolia",
+            "Origyn",
+            "Plasma",
+            "PlasmaTestnet",
+            "Plume",
+            "PlumeSepolia",
+            "Paseo",
+            "PaseoAssetHub",
+            "Polkadot",
+            "PolkadotAssetHub",
+            "Polygon",
+            "PolygonAmoy",
+            "Polymesh",
+            "PolymeshTestnet",
+            "Rayls",
+            "RaylsTestnet",
+            "Robinhood",
+            "RobinhoodSepolia",
+            "SeiAtlantic2",
+            "SeiPacific1",
+            "Solana",
+            "SolanaDevnet",
+            "Sonic",
+            "SonicTestnet",
+            "Starknet",
+            "StarknetSepolia",
+            "Stellar",
+            "StellarTestnet",
+            "Sui",
+            "SuiTestnet",
+            "Tezos",
+            "TezosShadownet",
+            "Tempo",
+            "TempoModerato",
+            "Tsc",
+            "TscTestnet1",
+            "Ton",
+            "TonTestnet",
+            "Tron",
+            "TronNile",
+            "Westend",
+            "WestendAssetHub",
+            "Xdc",
+            "XdcApothem",
+            "XLayer",
+            "XLayerSepolia",
+            "XrpLedger",
+            "XrpLedgerTestnet",
+        ],
+        "kind": Literal[
+            "Native",
+            "Aip21",
+            "Asa",
+            "Coin",
+            "Cip56",
+            "Erc20",
+            "Erc721",
+            "Erc7984",
+            "Asset",
+            "Hip17",
+            "Hts",
+            "Sep41",
+            "Spl",
+            "Spl2022",
+            "Snip2",
+            "Snip3",
+            "Tep74",
+            "Trc10",
+            "Trc20",
+            "Trc721",
+            "Cis7",
+            "Cis2",
+            "Iou",
+            "Xls33",
+        ],
+        "metadata": dict[str, Any],
+        "txHash": str,
+        "status": Literal["Pending", "Accepted", "Rejected", "Withdrawn", "Expired"],
+        "from": str,
+        "to": str,
+        "value": str,
+        "timestamp": str,
+        "expiresAt": NotRequired[str],
+        "memo": NotRequired[str],
+        "settlementTransactionId": NotRequired[str],
+        "dateSettled": NotRequired[str],
+    },
+    total=False,
+)
 
 
 class ListOrgWalletHistoryQuery(TypedDict, total=False):
     """listOrgWalletHistory query parameters."""
 
     limit: NotRequired[int]
-    pagination_token: NotRequired[str]
-    start_time: str
-    end_time: str
+    paginationToken: NotRequired[str]
+    startTime: str
+    endTime: str
 
 
 # Deprecated: use CantonLedgerApiProxyRequest instead.

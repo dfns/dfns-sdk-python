@@ -8,7 +8,7 @@ from typing_extensions import NotRequired
 class GetPolicyResponse(TypedDict, total=False):
     """getPolicy response."""
 
-    pending_change_request: NotRequired[dict[str, Any]]
+    pendingChangeRequest: NotRequired[dict[str, Any]]
 
 
 class CreateApprovalDecisionRequest(TypedDict, total=False):
@@ -22,14 +22,14 @@ class CreateApprovalDecisionResponse(TypedDict, total=False):
     """createApprovalDecision response."""
 
     id: str
-    initiator_id: str
+    initiatorId: str
     activity: dict[str, Any]
     status: Literal["Pending", "Approved", "Denied", "Expired"]
-    expiration_date: NotRequired[str]
-    date_created: NotRequired[str]
-    date_updated: str
-    date_resolved: NotRequired[str]
-    policy_evaluations: list[dict[str, Any]]
+    expirationDate: NotRequired[str]
+    dateCreated: NotRequired[str]
+    dateUpdated: str
+    dateResolved: NotRequired[str]
+    policyEvaluations: list[dict[str, Any]]
     decisions: list[dict[str, Any]]
 
 
@@ -37,14 +37,14 @@ class ListPoliciesResponse(TypedDict, total=False):
     """listPolicies response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListPoliciesQuery(TypedDict, total=False):
     """listPolicies query parameters."""
 
     limit: NotRequired[str]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     status: NotRequired[Literal["Active", "Archived"]]
 
 
@@ -62,14 +62,14 @@ class GetApprovalResponse(TypedDict, total=False):
     """getApproval response."""
 
     id: str
-    initiator_id: str
+    initiatorId: str
     activity: dict[str, Any]
     status: Literal["Pending", "Approved", "Denied", "Expired"]
-    expiration_date: NotRequired[str]
-    date_created: NotRequired[str]
-    date_updated: str
-    date_resolved: NotRequired[str]
-    policy_evaluations: list[dict[str, Any]]
+    expirationDate: NotRequired[str]
+    dateCreated: NotRequired[str]
+    dateUpdated: str
+    dateResolved: NotRequired[str]
+    policyEvaluations: list[dict[str, Any]]
     decisions: list[dict[str, Any]]
 
 
@@ -77,17 +77,17 @@ class ListApprovalsResponse(TypedDict, total=False):
     """listApprovals response."""
 
     items: list[dict[str, Any]]
-    next_page_token: NotRequired[str]
+    nextPageToken: NotRequired[str]
 
 
 class ListApprovalsQuery(TypedDict, total=False):
     """listApprovals query parameters."""
 
     limit: NotRequired[str]
-    pagination_token: NotRequired[str]
+    paginationToken: NotRequired[str]
     status: NotRequired[Literal["Pending", "Approved", "Denied", "Expired"]]
-    initiator_id: NotRequired[str]
-    approver_id: NotRequired[str]
+    initiatorId: NotRequired[str]
+    approverId: NotRequired[str]
 
 
 class LookupSumsubTravelRuleVaspRequest(TypedDict, total=False):
@@ -211,4 +211,4 @@ class LookupSumsubTravelRuleVaspRequest(TypedDict, total=False):
         "XrpLedger",
         "XrpLedgerTestnet",
     ]
-    wallet_address: str
+    walletAddress: str
