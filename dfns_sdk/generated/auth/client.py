@@ -332,6 +332,40 @@ class AuthClient:
         )
         return cast(T.CreateCredentialWithCodeResponse, response)
 
+    def release_password_protected_key(
+        self, body: T.ReleasePasswordProtectedKeyRequest
+    ) -> T.ReleasePasswordProtectedKeyResponse:
+        """
+                Release Password Protected Key.
+
+                Returns the encrypted private key of a version 2 password-protected key against a proof of the password, to sign a login or a user action challenge.
+
+        Each proof is `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, where `passwordVerifier` is derived from the password and the `salt` returned in the challenge, sealed in a secrets import session (Create Secrets Import Session).
+
+        No authentication is needed: the challenge proves the right to try the password.
+
+        - A login challenge must have been issued with a valid login code (or for a tenant where the login code is optional).
+        - A user action challenge, e.g. after a page reload, must have been issued to a logged-in user, not to a personal access token or a service account.
+        - Any other challenge is refused.
+
+        Failed attempts are rate limited per user: each call counts as one attempt until a proof matches. The challenge is not consumed, so the client can retry it or use it to sign.
+
+                Args:
+                    body: Request body.
+
+                Returns:
+                    T.ReleasePasswordProtectedKeyResponse: The API response.
+        """  # noqa: E501
+        response = self._http.request(
+            method="POST",
+            path="/auth/credentials/ppk/release",
+            path_params={},
+            query_params=None,
+            body=body,
+            requires_signature=False,
+        )
+        return cast(T.ReleasePasswordProtectedKeyResponse, response)
+
     def create_login_challenge(self, body: T.CreateLoginChallengeRequest) -> T.CreateLoginChallengeResponse:
         """
                 Create Login Challenge.
@@ -627,6 +661,31 @@ class AuthClient:
     def initiate_sso_login(self, body: T.SsoLoginInitRequest) -> T.SsoLoginInitResponse:
         """Deprecated: use sso_login_init instead."""
         return self.sso_login_init(body=body)
+
+    def create_secrets_import_session(self) -> T.CreateSecretsImportSessionResponse:
+        """
+                Create Secrets Import Session.
+
+                Starts a session to import secrets, that will be encrypted in-transit. Authentication is optional.
+
+        With a valid access token, the session is bound to its user, and its secrets are accepted where that user sends sealed secrets, such as org or tenant settings. Without a token, or with an invalid or expired one, the session is bound to no user (`bindings.userId` is `null`).
+
+        Version 2 password-protected keys only accept secrets of a session bound to no user, so start those sessions without a token: their `encryptedPrivateKey` and `passwordVerifier` at registration, recovery or credential creation, and the proofs of their release.
+
+        All the secrets of one request are sealed with the same session, whose key is deleted once used, whether the request succeeds or not.
+
+                Returns:
+                    T.CreateSecretsImportSessionResponse: The API response.
+        """  # noqa: E501
+        response = self._http.request(
+            method="POST",
+            path="/auth/secrets/import-sessions",
+            path_params={},
+            query_params=None,
+            body=None,
+            requires_signature=False,
+        )
+        return cast(T.CreateSecretsImportSessionResponse, response)
 
     def exchange_access_token(self, body: T.ExchangeAccessTokenRequest) -> T.ExchangeAccessTokenResponse:
         """

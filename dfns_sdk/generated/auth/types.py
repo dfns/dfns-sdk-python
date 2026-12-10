@@ -154,6 +154,20 @@ class CreateCredentialWithCodeResponse(TypedDict, total=False):
     origin: str
 
 
+class ReleasePasswordProtectedKeyRequest(TypedDict, total=False):
+    """releasePasswordProtectedKey request body."""
+
+    challengeIdentifier: str
+    proofs: list[dict[str, Any]]
+
+
+class ReleasePasswordProtectedKeyResponse(TypedDict, total=False):
+    """releasePasswordProtectedKey response."""
+
+    credId: str
+    encryptedPrivateKey: str
+
+
 class CreateLoginChallengeRequest(TypedDict, total=False):
     """createLoginChallenge request body."""
 
@@ -312,6 +326,13 @@ class SsoLoginInitResponse(TypedDict, total=False):
     """ssoLoginInit response."""
 
     ssoRedirectUrl: str
+
+
+class CreateSecretsImportSessionResponse(TypedDict, total=False):
+    """createSecretsImportSession response."""
+
+    publicKey: str
+    protectedHeader: dict[str, Any]
 
 
 class ExchangeAccessTokenRequest(TypedDict, total=False):
