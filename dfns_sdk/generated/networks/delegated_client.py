@@ -3,6 +3,8 @@
 import json
 from typing import Any, Literal, cast
 
+from typing_extensions import deprecated
+
 from ..._internal import HttpClient
 from ...base_auth_api import BaseAuthApi, SignUserActionChallengeRequest, UserActionChallengeResponse
 from . import types as T
@@ -42,6 +44,11 @@ class DelegatedNetworksClient:
             requires_signature=False,
         )
         return cast(dict[str, Any], response)
+
+    @deprecated("Use estimate_fees instead.")
+    def get_fees(self, query: T.EstimateFeesQuery) -> dict[str, Any]:
+        """Deprecated: use estimate_fees instead."""
+        return self.estimate_fees(query=query)
 
     def call_function(self, network: str, body: T.CallFunctionRequest) -> dict[str, Any]:
         """

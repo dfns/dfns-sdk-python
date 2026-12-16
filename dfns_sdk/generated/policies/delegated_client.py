@@ -3,6 +3,8 @@
 import json
 from typing import Any, cast
 
+from typing_extensions import deprecated
+
 from ..._internal import HttpClient
 from ...base_auth_api import BaseAuthApi, SignUserActionChallengeRequest, UserActionChallengeResponse
 from . import types as T
@@ -117,6 +119,11 @@ class DelegatedPoliciesClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use delete_policy_init instead.")
+    def archive_policy_init(self, policy_id: str) -> UserActionChallengeResponse:
+        """Deprecated: use delete_policy_init instead."""
+        return self.delete_policy_init(policy_id=policy_id)
+
     def delete_policy_complete(
         self, policy_id: str, signed_challenge: SignUserActionChallengeRequest
     ) -> dict[str, Any]:
@@ -144,6 +151,13 @@ class DelegatedPoliciesClient:
             user_action=user_action_token,
         )
         return cast(dict[str, Any], response)
+
+    @deprecated("Use delete_policy_complete instead.")
+    def archive_policy_complete(
+        self, policy_id: str, signed_challenge: SignUserActionChallengeRequest
+    ) -> dict[str, Any]:
+        """Deprecated: use delete_policy_complete instead."""
+        return self.delete_policy_complete(policy_id=policy_id, signed_challenge=signed_challenge)
 
     def create_approval_decision_init(
         self, approval_id: str, body: T.CreateApprovalDecisionRequest

@@ -19,6 +19,7 @@ from .generated.staking import StakingClient
 from .generated.swaps import SwapsClient
 from .generated.tenant import TenantClient
 from .generated.vaults import VaultsClient
+from .generated.verified_assets import VerifiedAssetsClient
 from .generated.wallets import WalletsClient
 from .generated.webhooks import WebhooksClient
 from .types import DfnsClientConfig
@@ -53,6 +54,7 @@ class DfnsClient:
     swaps: SwapsClient
     tenant: TenantClient
     vaults: VaultsClient
+    verified_assets: VerifiedAssetsClient
     wallets: WalletsClient
     webhooks: WebhooksClient
 
@@ -81,6 +83,7 @@ class DfnsClient:
         self.swaps = SwapsClient(self._http)
         self.tenant = TenantClient(self._http)
         self.vaults = VaultsClient(self._http)
+        self.verified_assets = VerifiedAssetsClient(self._http)
         self.wallets = WalletsClient(self._http)
         self.webhooks = WebhooksClient(self._http)
 

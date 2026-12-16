@@ -53,6 +53,7 @@ class GetAuditLogResponse(TypedDict, total=False):
 
     id: str
     action: str
+    payloadRedacted: bool
     actionToken: str
     userId: Any
     username: Any
@@ -369,6 +370,7 @@ class CreatePersonalAccessTokenResponse(TypedDict, total=False):
 
     accessToken: str
     dateCreated: str
+    dateExpires: NotRequired[str]
     credId: str
     isActive: bool
     kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
@@ -385,6 +387,7 @@ class GetPersonalAccessTokenResponse(TypedDict, total=False):
 
     accessToken: NotRequired[str]
     dateCreated: str
+    dateExpires: NotRequired[str]
     credId: str
     isActive: bool
     kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
@@ -408,6 +411,7 @@ class UpdatePersonalAccessTokenResponse(TypedDict, total=False):
 
     accessToken: NotRequired[str]
     dateCreated: str
+    dateExpires: NotRequired[str]
     credId: str
     isActive: bool
     kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
@@ -424,6 +428,7 @@ class DeletePersonalAccessTokenResponse(TypedDict, total=False):
 
     accessToken: NotRequired[str]
     dateCreated: str
+    dateExpires: NotRequired[str]
     credId: str
     isActive: bool
     kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
@@ -440,6 +445,7 @@ class ActivatePersonalAccessTokenResponse(TypedDict, total=False):
 
     accessToken: NotRequired[str]
     dateCreated: str
+    dateExpires: NotRequired[str]
     credId: str
     isActive: bool
     kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
@@ -456,6 +462,7 @@ class DeactivatePersonalAccessTokenResponse(TypedDict, total=False):
 
     accessToken: NotRequired[str]
     dateCreated: str
+    dateExpires: NotRequired[str]
     credId: str
     isActive: bool
     kind: Literal["Pat", "ServiceAccount", "Token", "Code", "Recovery", "Temp"]
@@ -1039,6 +1046,9 @@ class RemoveUserGroupMembersResponse(TypedDict, total=False):
     pass
 
 
+# Deprecated: use DeleteCredentialResponse instead.
+ArchiveCredentialResponse = DeleteCredentialResponse
+
 # Deprecated: use LoginRequest instead.
 CompleteUserLoginRequest = LoginRequest
 
@@ -1066,6 +1076,9 @@ InitiateSsoLoginRequest = SsoLoginInitRequest
 # Deprecated: use SsoLoginInitResponse instead.
 InitiateSsoLoginResponse = SsoLoginInitResponse
 
+# Deprecated: use DeletePersonalAccessTokenResponse instead.
+ArchivePersonalAccessTokenResponse = DeletePersonalAccessTokenResponse
+
 # Deprecated: use RecoverRequest instead.
 RecoverUserRequest = RecoverRequest
 
@@ -1089,3 +1102,12 @@ CompleteEndUserRegistrationWithWalletsRequest = RegisterEndUserRequest
 
 # Deprecated: use RegisterEndUserResponse instead.
 CompleteEndUserRegistrationWithWalletsResponse = RegisterEndUserResponse
+
+# Deprecated: use DeleteServiceAccountResponse instead.
+ArchiveServiceAccountResponse = DeleteServiceAccountResponse
+
+# Deprecated: use DeleteServiceAccountQuery instead.
+ArchiveServiceAccountQuery = DeleteServiceAccountQuery
+
+# Deprecated: use DeleteUserResponse instead.
+ArchiveUserResponse = DeleteUserResponse

@@ -80,6 +80,11 @@ class PayoutsClient:
         )
         return cast(T.RequestPayoutQuoteResponse, response)
 
+    @deprecated("Use request_payout_quote instead.")
+    def create_payout_quote(self, body: dict[str, Any]) -> T.RequestPayoutQuoteResponse:
+        """Deprecated: use request_payout_quote instead."""
+        return self.request_payout_quote(body=body)
+
     def get_payout(self, payout_id: str) -> dict[str, Any]:
         """
         Get Payout Status.

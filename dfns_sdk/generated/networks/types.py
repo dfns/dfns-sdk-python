@@ -165,3 +165,7 @@ class ReindexTransactionResponse(TypedDict, total=False):
     """reindexTransaction response."""
 
     success: Literal[True]
+
+
+# Deprecated: use EstimateFeesQuery instead.
+GetFeesQuery = EstimateFeesQuery

@@ -113,7 +113,7 @@ class DelegatedAuthClient:
 
         Dfns maintains a script which can be used for audit log signature validation: [WebAuthn Signature Verifier](https://github.com/dfns/dfns-sdk-python/tree/main/examples/verify-webauthn-signature)
 
-        Because the response includes the full signed action (request body and path), details are only returned for actions on routes that Dfns has marked as safe to expose (the same set forwarded to SIEM exports). Requesting details for any other event returns `403 Forbidden`.
+        The full signed action (request body and path) is returned for actions on routes that Dfns has marked as safe to expose. Every other event is returned with `payloadRedacted` set to `true`, whether or not its request carried a secret: `action` holds only the route (`server`, `method`, `path`) and the `summary`, its `payload` is replaced by `<redacted>`, and the signature material (`actionToken` and `firstFactorCredential.assertion`) is withheld. SIEM exports follow the same rule for the request body.
 
                 Args:
                     id: Log id you need information about.
@@ -297,6 +297,11 @@ class DelegatedAuthClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use delete_credential_init instead.")
+    def archive_credential_init(self, credential_uuid: str) -> UserActionChallengeResponse:
+        """Deprecated: use delete_credential_init instead."""
+        return self.delete_credential_init(credential_uuid=credential_uuid)
+
     def delete_credential_complete(
         self, credential_uuid: str, signed_challenge: SignUserActionChallengeRequest
     ) -> T.DeleteCredentialResponse:
@@ -324,6 +329,13 @@ class DelegatedAuthClient:
             user_action=user_action_token,
         )
         return cast(T.DeleteCredentialResponse, response)
+
+    @deprecated("Use delete_credential_complete instead.")
+    def archive_credential_complete(
+        self, credential_uuid: str, signed_challenge: SignUserActionChallengeRequest
+    ) -> T.DeleteCredentialResponse:
+        """Deprecated: use delete_credential_complete instead."""
+        return self.delete_credential_complete(credential_uuid=credential_uuid, signed_challenge=signed_challenge)
 
     def deactivate_credential_init(self, body: T.DeactivateCredentialRequest) -> UserActionChallengeResponse:
         """
@@ -1042,6 +1054,11 @@ class DelegatedAuthClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use delete_personal_access_token_init instead.")
+    def archive_personal_access_token_init(self, token_id: str) -> UserActionChallengeResponse:
+        """Deprecated: use delete_personal_access_token_init instead."""
+        return self.delete_personal_access_token_init(token_id=token_id)
+
     def delete_personal_access_token_complete(
         self, token_id: str, signed_challenge: SignUserActionChallengeRequest
     ) -> T.DeletePersonalAccessTokenResponse:
@@ -1069,6 +1086,13 @@ class DelegatedAuthClient:
             user_action=user_action_token,
         )
         return cast(T.DeletePersonalAccessTokenResponse, response)
+
+    @deprecated("Use delete_personal_access_token_complete instead.")
+    def archive_personal_access_token_complete(
+        self, token_id: str, signed_challenge: SignUserActionChallengeRequest
+    ) -> T.DeletePersonalAccessTokenResponse:
+        """Deprecated: use delete_personal_access_token_complete instead."""
+        return self.delete_personal_access_token_complete(token_id=token_id, signed_challenge=signed_challenge)
 
     def activate_personal_access_token_init(self, token_id: str) -> UserActionChallengeResponse:
         """
@@ -1695,6 +1719,13 @@ class DelegatedAuthClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use delete_service_account_init instead.")
+    def archive_service_account_init(
+        self, service_account_id: str, query: T.DeleteServiceAccountQuery | None = None
+    ) -> UserActionChallengeResponse:
+        """Deprecated: use delete_service_account_init instead."""
+        return self.delete_service_account_init(service_account_id=service_account_id, query=query)
+
     def delete_service_account_complete(
         self,
         service_account_id: str,
@@ -1726,6 +1757,18 @@ class DelegatedAuthClient:
             user_action=user_action_token,
         )
         return cast(T.DeleteServiceAccountResponse, response)
+
+    @deprecated("Use delete_service_account_complete instead.")
+    def archive_service_account_complete(
+        self,
+        service_account_id: str,
+        signed_challenge: SignUserActionChallengeRequest,
+        query: T.DeleteServiceAccountQuery | None = None,
+    ) -> T.DeleteServiceAccountResponse:
+        """Deprecated: use delete_service_account_complete instead."""
+        return self.delete_service_account_complete(
+            service_account_id=service_account_id, signed_challenge=signed_challenge, query=query
+        )
 
     def activate_service_account_init(self, service_account_id: str) -> UserActionChallengeResponse:
         """
@@ -2141,6 +2184,11 @@ class DelegatedAuthClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use delete_user_init instead.")
+    def archive_user_init(self, user_id: str) -> UserActionChallengeResponse:
+        """Deprecated: use delete_user_init instead."""
+        return self.delete_user_init(user_id=user_id)
+
     def delete_user_complete(
         self, user_id: str, signed_challenge: SignUserActionChallengeRequest
     ) -> T.DeleteUserResponse:
@@ -2168,6 +2216,13 @@ class DelegatedAuthClient:
             user_action=user_action_token,
         )
         return cast(T.DeleteUserResponse, response)
+
+    @deprecated("Use delete_user_complete instead.")
+    def archive_user_complete(
+        self, user_id: str, signed_challenge: SignUserActionChallengeRequest
+    ) -> T.DeleteUserResponse:
+        """Deprecated: use delete_user_complete instead."""
+        return self.delete_user_complete(user_id=user_id, signed_challenge=signed_challenge)
 
     def list_users(self, query: T.ListUsersQuery | None = None) -> T.ListUsersResponse:
         """

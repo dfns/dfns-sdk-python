@@ -384,6 +384,11 @@ class DelegatedWalletsClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use sign_and_broadcast_transaction_init instead.")
+    def broadcast_transaction_init(self, wallet_id: str, body: dict[str, Any]) -> UserActionChallengeResponse:
+        """Deprecated: use sign_and_broadcast_transaction_init instead."""
+        return self.sign_and_broadcast_transaction_init(wallet_id=wallet_id, body=body)
+
     def sign_and_broadcast_transaction_complete(
         self, wallet_id: str, body: dict[str, Any], signed_challenge: SignUserActionChallengeRequest
     ) -> T.SignAndBroadcastTransactionResponse:
@@ -412,6 +417,15 @@ class DelegatedWalletsClient:
             user_action=user_action_token,
         )
         return cast(T.SignAndBroadcastTransactionResponse, response)
+
+    @deprecated("Use sign_and_broadcast_transaction_complete instead.")
+    def broadcast_transaction_complete(
+        self, wallet_id: str, body: dict[str, Any], signed_challenge: SignUserActionChallengeRequest
+    ) -> T.SignAndBroadcastTransactionResponse:
+        """Deprecated: use sign_and_broadcast_transaction_complete instead."""
+        return self.sign_and_broadcast_transaction_complete(
+            wallet_id=wallet_id, body=body, signed_challenge=signed_challenge
+        )
 
     def cancel_transaction_init(self, wallet_id: str, transaction_id: str) -> UserActionChallengeResponse:
         """

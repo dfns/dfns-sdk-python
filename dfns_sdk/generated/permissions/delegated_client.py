@@ -262,6 +262,13 @@ class DelegatedPermissionsClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use assign_permission_init instead.")
+    def create_assignment_init(
+        self, permission_id: str, body: T.AssignPermissionRequest
+    ) -> UserActionChallengeResponse:
+        """Deprecated: use assign_permission_init instead."""
+        return self.assign_permission_init(permission_id=permission_id, body=body)
+
     def assign_permission_complete(
         self, permission_id: str, body: T.AssignPermissionRequest, signed_challenge: SignUserActionChallengeRequest
     ) -> T.AssignPermissionResponse:
@@ -290,6 +297,15 @@ class DelegatedPermissionsClient:
             user_action=user_action_token,
         )
         return cast(T.AssignPermissionResponse, response)
+
+    @deprecated("Use assign_permission_complete instead.")
+    def create_assignment_complete(
+        self, permission_id: str, body: T.AssignPermissionRequest, signed_challenge: SignUserActionChallengeRequest
+    ) -> T.AssignPermissionResponse:
+        """Deprecated: use assign_permission_complete instead."""
+        return self.assign_permission_complete(
+            permission_id=permission_id, body=body, signed_challenge=signed_challenge
+        )
 
     def list_permissions(self, query: T.ListPermissionsQuery | None = None) -> T.ListPermissionsResponse:
         """
@@ -391,6 +407,13 @@ class DelegatedPermissionsClient:
             user_action_payload=payload,
         )
 
+    @deprecated("Use revoke_permission_init instead.")
+    def delete_assignment_init(
+        self, permission_id: str, assignment_id: str, body: T.RevokePermissionRequest
+    ) -> UserActionChallengeResponse:
+        """Deprecated: use revoke_permission_init instead."""
+        return self.revoke_permission_init(permission_id=permission_id, assignment_id=assignment_id, body=body)
+
     def revoke_permission_complete(
         self,
         permission_id: str,
@@ -419,4 +442,17 @@ class DelegatedPermissionsClient:
             query_params=None,
             body=body,
             user_action=user_action_token,
+        )
+
+    @deprecated("Use revoke_permission_complete instead.")
+    def delete_assignment_complete(
+        self,
+        permission_id: str,
+        assignment_id: str,
+        body: T.RevokePermissionRequest,
+        signed_challenge: SignUserActionChallengeRequest,
+    ) -> None:
+        """Deprecated: use revoke_permission_complete instead."""
+        return self.revoke_permission_complete(
+            permission_id=permission_id, assignment_id=assignment_id, body=body, signed_challenge=signed_challenge
         )

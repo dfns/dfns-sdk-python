@@ -3,6 +3,8 @@
 import json
 from typing import Any, cast
 
+from typing_extensions import deprecated
+
 from ..._internal import HttpClient
 from ...base_auth_api import BaseAuthApi, SignUserActionChallengeRequest, UserActionChallengeResponse
 from . import types as T
@@ -112,6 +114,11 @@ class DelegatedSwapsClient:
             requires_signature=False,
         )
         return cast(T.RequestSwapQuoteResponse, response)
+
+    @deprecated("Use request_swap_quote instead.")
+    def create_swap_quote(self, body: dict[str, Any]) -> T.RequestSwapQuoteResponse:
+        """Deprecated: use request_swap_quote instead."""
+        return self.request_swap_quote(body=body)
 
     def get_swap(self, swap_id: str) -> T.GetSwapResponse:
         """

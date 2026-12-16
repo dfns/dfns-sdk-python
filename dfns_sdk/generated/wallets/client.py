@@ -287,6 +287,11 @@ class WalletsClient:
         )
         return cast(T.SignAndBroadcastTransactionResponse, response)
 
+    @deprecated("Use sign_and_broadcast_transaction instead.")
+    def broadcast_transaction(self, wallet_id: str, body: dict[str, Any]) -> T.SignAndBroadcastTransactionResponse:
+        """Deprecated: use sign_and_broadcast_transaction instead."""
+        return self.sign_and_broadcast_transaction(wallet_id=wallet_id, body=body)
+
     def cancel_transaction(self, wallet_id: str, transaction_id: str) -> T.CancelTransactionResponse:
         """
               Cancel Transaction.

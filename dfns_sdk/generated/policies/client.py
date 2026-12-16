@@ -2,6 +2,8 @@
 
 from typing import Any, cast
 
+from typing_extensions import deprecated
+
 from ..._internal import HttpClient
 from . import types as T
 
@@ -78,6 +80,11 @@ class PoliciesClient:
             requires_signature=True,
         )
         return cast(dict[str, Any], response)
+
+    @deprecated("Use delete_policy instead.")
+    def archive_policy(self, policy_id: str) -> dict[str, Any]:
+        """Deprecated: use delete_policy instead."""
+        return self.delete_policy(policy_id=policy_id)
 
     def create_approval_decision(
         self, approval_id: str, body: T.CreateApprovalDecisionRequest

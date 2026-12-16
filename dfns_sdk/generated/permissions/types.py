@@ -520,3 +520,12 @@ ListPermissionAssignmentsResponse = ListAssignmentsResponse
 
 # Deprecated: use ListAssignmentsQuery instead.
 ListPermissionAssignmentsQuery = ListAssignmentsQuery
+
+# Deprecated: use AssignPermissionRequest instead.
+CreateAssignmentRequest = AssignPermissionRequest
+
+# Deprecated: use AssignPermissionResponse instead.
+CreateAssignmentResponse = AssignPermissionResponse
+
+# Deprecated: use RevokePermissionRequest instead.
+DeleteAssignmentRequest = RevokePermissionRequest

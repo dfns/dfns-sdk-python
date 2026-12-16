@@ -10,7 +10,7 @@ class GetExchangeResponse(TypedDict, total=False):
 
     id: str
     name: NotRequired[str]
-    kind: Literal["Binance", "Kraken", "CoinbaseApp", "CoinbasePrime"]
+    kind: Literal["Binance", "Kraken", "CoinbaseApp", "CoinbasePrime", "Okx", "OkxEea", "OkxUs"]
     dateCreated: str
 
 
@@ -38,7 +38,7 @@ class CreateExchangeRequest(TypedDict, total=False):
     """createExchange request body."""
 
     name: NotRequired[str]
-    kind: Literal["Binance", "Kraken", "CoinbaseApp", "CoinbasePrime"]
+    kind: Literal["Binance", "Kraken", "CoinbaseApp", "CoinbasePrime", "Okx", "OkxEea", "OkxUs"]
     readConfiguration: dict[str, Any]
     writeConfiguration: dict[str, Any]
 
@@ -48,7 +48,7 @@ class CreateExchangeResponse(TypedDict, total=False):
 
     id: str
     name: NotRequired[str]
-    kind: Literal["Binance", "Kraken", "CoinbaseApp", "CoinbasePrime"]
+    kind: Literal["Binance", "Kraken", "CoinbaseApp", "CoinbasePrime", "Okx", "OkxEea", "OkxUs"]
     dateCreated: str
 
 
