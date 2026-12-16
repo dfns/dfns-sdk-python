@@ -160,6 +160,11 @@ class PermissionsClient:
         )
         return cast(T.AssignPermissionResponse, response)
 
+    @deprecated("Use assign_permission instead.")
+    def create_assignment(self, permission_id: str, body: T.AssignPermissionRequest) -> T.AssignPermissionResponse:
+        """Deprecated: use assign_permission instead."""
+        return self.assign_permission(permission_id=permission_id, body=body)
+
     def list_permissions(self, query: T.ListPermissionsQuery | None = None) -> T.ListPermissionsResponse:
         """
         List Permissions.
@@ -223,3 +228,8 @@ class PermissionsClient:
             body=body,
             requires_signature=True,
         )
+
+    @deprecated("Use revoke_permission instead.")
+    def delete_assignment(self, permission_id: str, assignment_id: str, body: T.RevokePermissionRequest) -> None:
+        """Deprecated: use revoke_permission instead."""
+        return self.revoke_permission(permission_id=permission_id, assignment_id=assignment_id, body=body)

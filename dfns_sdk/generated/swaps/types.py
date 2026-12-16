@@ -91,3 +91,7 @@ class GetSwapQuoteResponse(TypedDict, total=False):
     dateCreated: str
     requestBody: dict[str, Any]
     requester: dict[str, Any]
+
+
+# Deprecated: use RequestSwapQuoteResponse instead.
+CreateSwapQuoteResponse = RequestSwapQuoteResponse

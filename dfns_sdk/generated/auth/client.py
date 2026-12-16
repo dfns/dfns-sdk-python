@@ -106,7 +106,7 @@ class AuthClient:
 
         Dfns maintains a script which can be used for audit log signature validation: [WebAuthn Signature Verifier](https://github.com/dfns/dfns-sdk-python/tree/main/examples/verify-webauthn-signature)
 
-        Because the response includes the full signed action (request body and path), details are only returned for actions on routes that Dfns has marked as safe to expose (the same set forwarded to SIEM exports). Requesting details for any other event returns `403 Forbidden`.
+        The full signed action (request body and path) is returned for actions on routes that Dfns has marked as safe to expose. Every other event is returned with `payloadRedacted` set to `true`, whether or not its request carried a secret: `action` holds only the route (`server`, `method`, `path`) and the `summary`, its `payload` is replaced by `<redacted>`, and the signature material (`actionToken` and `firstFactorCredential.assertion`) is withheld. SIEM exports follow the same rule for the request body.
 
                 Args:
                     id: Log id you need information about.
@@ -234,6 +234,11 @@ class AuthClient:
             requires_signature=True,
         )
         return cast(T.DeleteCredentialResponse, response)
+
+    @deprecated("Use delete_credential instead.")
+    def archive_credential(self, credential_uuid: str) -> T.DeleteCredentialResponse:
+        """Deprecated: use delete_credential instead."""
+        return self.delete_credential(credential_uuid=credential_uuid)
 
     def deactivate_credential(self, body: T.DeactivateCredentialRequest) -> T.DeactivateCredentialResponse:
         """
@@ -821,6 +826,11 @@ class AuthClient:
         )
         return cast(T.DeletePersonalAccessTokenResponse, response)
 
+    @deprecated("Use delete_personal_access_token instead.")
+    def archive_personal_access_token(self, token_id: str) -> T.DeletePersonalAccessTokenResponse:
+        """Deprecated: use delete_personal_access_token instead."""
+        return self.delete_personal_access_token(token_id=token_id)
+
     def activate_personal_access_token(self, token_id: str) -> T.ActivatePersonalAccessTokenResponse:
         """
         Activate Personal Access Token.
@@ -1300,6 +1310,13 @@ class AuthClient:
         )
         return cast(T.DeleteServiceAccountResponse, response)
 
+    @deprecated("Use delete_service_account instead.")
+    def archive_service_account(
+        self, service_account_id: str, query: T.DeleteServiceAccountQuery | None = None
+    ) -> T.DeleteServiceAccountResponse:
+        """Deprecated: use delete_service_account instead."""
+        return self.delete_service_account(service_account_id=service_account_id, query=query)
+
     def activate_service_account(self, service_account_id: str) -> T.ActivateServiceAccountResponse:
         """
         Activate Service Account.
@@ -1504,6 +1521,11 @@ class AuthClient:
             requires_signature=True,
         )
         return cast(T.DeleteUserResponse, response)
+
+    @deprecated("Use delete_user instead.")
+    def archive_user(self, user_id: str) -> T.DeleteUserResponse:
+        """Deprecated: use delete_user instead."""
+        return self.delete_user(user_id=user_id)
 
     def list_users(self, query: T.ListUsersQuery | None = None) -> T.ListUsersResponse:
         """

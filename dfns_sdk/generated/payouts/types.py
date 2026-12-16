@@ -35,3 +35,7 @@ class CreatePayoutActionResponse(TypedDict, total=False):
     """createPayoutAction response."""
 
     pass
+
+
+# Deprecated: use RequestPayoutQuoteResponse instead.
+CreatePayoutQuoteResponse = RequestPayoutQuoteResponse

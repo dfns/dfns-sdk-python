@@ -19,6 +19,7 @@ from .generated.staking import DelegatedStakingClient
 from .generated.swaps import DelegatedSwapsClient
 from .generated.tenant import DelegatedTenantClient
 from .generated.vaults import DelegatedVaultsClient
+from .generated.verified_assets import DelegatedVerifiedAssetsClient
 from .generated.wallets import DelegatedWalletsClient
 from .generated.webhooks import DelegatedWebhooksClient
 from .types import DfnsDelegatedClientConfig
@@ -69,6 +70,7 @@ class DfnsDelegatedClient:
     swaps: DelegatedSwapsClient
     tenant: DelegatedTenantClient
     vaults: DelegatedVaultsClient
+    verified_assets: DelegatedVerifiedAssetsClient
     wallets: DelegatedWalletsClient
     webhooks: DelegatedWebhooksClient
 
@@ -97,6 +99,7 @@ class DfnsDelegatedClient:
         self.swaps = DelegatedSwapsClient(self._http)
         self.tenant = DelegatedTenantClient(self._http)
         self.vaults = DelegatedVaultsClient(self._http)
+        self.verified_assets = DelegatedVerifiedAssetsClient(self._http)
         self.wallets = DelegatedWalletsClient(self._http)
         self.webhooks = DelegatedWebhooksClient(self._http)
 

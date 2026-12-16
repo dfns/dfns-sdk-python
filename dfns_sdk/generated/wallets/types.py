@@ -3663,5 +3663,8 @@ class ListOrgWalletHistoryQuery(TypedDict, total=False):
     endTime: str
 
 
+# Deprecated: use SignAndBroadcastTransactionResponse instead.
+BroadcastTransactionResponse = SignAndBroadcastTransactionResponse
+
 # Deprecated: use CantonLedgerApiProxyRequest instead.
 ProxyARequestToTheCantonLedgerApiRequest = CantonLedgerApiProxyRequest
